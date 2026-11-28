@@ -9,10 +9,8 @@ Plans written by the `improve-animations` skill. Each is self-contained; execute
 | 003 | [Stop the sun's rays spinning](003-theme-icon-rays-no-spin.md) | LOW | — | TODO |
 | 004 | [Let the spring rest once movement is invisible](004-theme-icon-earlier-rest.md) | LOW | after 002 (its timing note assumes ω = 8; re-check if 002 landed) | TODO |
 
-All four touch only `src/components/site/theme-icon.tsx` and can land as one change. 002 is a taste call:
-compare ω = 8, 10 and 12 before merging.
+All four touch only `src/components/site/theme-icon.tsx` and can land as one change. 002 is a taste call: compare ω = 8, 10 and 12 before merging.
 
 ## Missed opportunities (not planned)
 
-- Tint the moon warm (towards `--sunset`, ~25% `color-mix`) while it is near the horizon, as a real
-  rising moon looks. Additive polish; only worth it if the sky motion stays as is.
+- Tint the moon warm (towards `--sunset`, ~25% `color-mix`) while it is near the horizon, as a real rising moon looks. Additive polish; only worth it if the sky motion stays as is.

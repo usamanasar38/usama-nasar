@@ -8,10 +8,14 @@ export const Route = createFileRoute("/blog/{$slug}.md")({
   server: {
     handlers: {
       GET: ({ params }) => {
-        const post = publishedPosts().find((item) => item.slug === params.slug && !item.draft);
+        const post = publishedPosts().find(
+          (item) => item.slug === params.slug && !item.draft
+        );
+
         if (!post) {
           return new Response("Not found", { status: 404 });
         }
+
         return markdownResponse(postMarkdown(post));
       },
     },

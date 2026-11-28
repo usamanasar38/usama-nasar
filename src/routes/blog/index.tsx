@@ -1,8 +1,9 @@
 import { NotebookIcon, RssSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { z } from "zod";
 
-import { Logo } from "@/components/brand/logo";
 import { PostCard } from "@/components/blog/post-card";
+import { Logo } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Empty,
@@ -17,21 +18,26 @@ import { seo } from "@/lib/seo";
 import { useSounds } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
+const BLOG_SEARCH = z.object({
+  tag: z.string().min(1).optional().catch(undefined),
+});
+
 const FILTER =
   "inline-flex h-8 items-center rounded-full border px-3.5 text-small transition-colors duration-150 hover:bg-muted aria-[current=page]:border-foreground aria-[current=page]:bg-foreground aria-[current=page]:text-background";
 
 const BlogIndex = () => {
   const { posts, tags, tag } = Route.useLoaderData();
+  const tagged = tag !== undefined && tag !== "";
   const { hoverProps } = useSounds();
 
   return (
-    <div className="mx-auto max-w-site px-5 pt-14 md:px-6">
+    <div className="max-w-site mx-auto px-5 pt-14 md:px-6">
       <header className="flex flex-col gap-2">
         <h1 className="text-h1">Blog</h1>
         <p className="text-lead text-muted-foreground">
           Notes on frontend architecture, performance and the work behind it.{" "}
           <a
-            className="inline-flex items-center gap-1 text-brand underline-offset-4 hover:underline"
+            className="text-brand inline-flex items-center gap-1 underline-offset-4 hover:underline"
             href="/rss.xml"
           >
             <RssSimpleIcon aria-hidden className="size-4" />
@@ -76,27 +82,46 @@ const BlogIndex = () => {
       {posts.length > 0 ? (
         <div className="mt-10 grid gap-x-4 gap-y-10 md:grid-cols-2">
           {posts.map((post, index) => (
-            <PostCard as="h2" key={post.slug} post={post} priority={index === 0} />
+            <PostCard
+              as="h2"
+              key={post.slug}
+              post={post}
+              priority={index === 0}
+            />
           ))}
         </div>
       ) : (
         <Empty className="mt-10">
           <EmptyHeader>
             <EmptyMedia>
-              {tag ? (
-                <Logo className="size-16 text-foreground" title="" />
+              {tagged ? (
+                <Logo className="text-foreground size-16" title="" />
               ) : (
-                <NotebookIcon aria-hidden className="size-10 text-muted-foreground" />
+                <NotebookIcon
+                  aria-hidden
+                  className="text-muted-foreground size-10"
+                />
               )}
             </EmptyMedia>
-            <EmptyTitle>{tag ? `No posts tagged ${tag} yet.` : "No posts yet."}</EmptyTitle>
+            <EmptyTitle>
+              {tagged ? `No posts tagged ${tag} yet.` : "No posts yet."}
+            </EmptyTitle>
             <EmptyDescription>
-              {tag ? "Try another tag or see everything." : "The first one is on its way."}
+              {tagged
+                ? "Try another tag or see everything."
+                : "The first one is on its way."}
             </EmptyDescription>
           </EmptyHeader>
-          {tag ? (
+          {tagged ? (
             <EmptyContent>
-              <Link className={cn(buttonVariants({ size: "sm", variant: "outline" }))} replace search={{}} to="/blog">
+              <Link
+                className={cn(
+                  buttonVariants({ size: "sm", variant: "outline" })
+                )}
+                replace
+                search={{}}
+                to="/blog"
+              >
                 Clear filter
               </Link>
             </EmptyContent>
@@ -108,10 +133,9 @@ const BlogIndex = () => {
 };
 
 export const Route = createFileRoute("/blog/")({
-  validateSearch: (search: Record<string, unknown>): { tag?: string } =>
-    typeof search.tag === "string" && search.tag !== "" ? { tag: search.tag } : {},
+  validateSearch: BLOG_SEARCH,
   loaderDeps: ({ search }) => ({ tag: search.tag }),
-  loader: ({ deps: { tag } }) => getBlogIndex({ data: { tag } }),
+  loader: async ({ deps: { tag } }) => await getBlogIndex({ data: { tag } }),
   head: ({ loaderData }) => {
     const head = seo({
       description:
@@ -119,8 +143,14 @@ export const Route = createFileRoute("/blog/")({
       path: "/blog",
       title: "Blog",
     });
+
     return loaderData
-      ? { ...head, scripts: [{ children: loaderData.jsonLd, type: "application/ld+json" }] }
+      ? {
+          ...head,
+          scripts: [
+            { children: loaderData.jsonLd, type: "application/ld+json" },
+          ],
+        }
       : head;
   },
   component: BlogIndex,

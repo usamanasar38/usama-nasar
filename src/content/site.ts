@@ -1,8 +1,3 @@
-/**
- * Page copy derived from the portfolio data in src/features/portfolio (the source of truth).
- * Components import from here or from the data modules directly; no copy lives in JSX
- * except UI labels. Spec: docs/design/05-content.md.
- */
 import { CAL_URL, SITE_INFO } from "@/config/site";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
 import { USER } from "@/features/portfolio/data/user";
@@ -26,12 +21,29 @@ export const site = {
   url: SITE_INFO.url,
 } as const;
 
-export type ContactLink = { label: string; href: string; hint: string; external: boolean };
+export interface ContactLink {
+  label: string;
+  href: string;
+  hint: string;
+  external: boolean;
+}
 
 export const contactLinks: ContactLink[] = [
-  { external: false, hint: site.email, href: `mailto:${site.email}`, label: "Email me" },
+  {
+    external: false,
+    hint: site.email,
+    href: `mailto:${site.email}`,
+    label: "Email me",
+  },
   ...(site.calendar
-    ? [{ external: true, hint: "cal.com", href: site.calendar, label: "Book a 20-min call" }]
+    ? [
+        {
+          external: true,
+          hint: "cal.com",
+          href: site.calendar,
+          label: "Book a 20-min call",
+        },
+      ]
     : []),
   ...SOCIAL_LINKS.map((link) => ({
     external: true,

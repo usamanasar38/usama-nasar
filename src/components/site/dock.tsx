@@ -10,11 +10,20 @@ import {
   SpeakerSlashIcon,
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  lazy,
+  Suspense,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import type { KeyboardEvent, ReactElement } from "react";
 
 import { useSearch } from "@/components/search/search-provider";
-import { EXTERNAL, NewTabNote } from "@/components/site/external-note";
+import { EXTERNAL } from "@/components/site/external";
+import { NewTabNote } from "@/components/site/external-note";
 import { IconSwap } from "@/components/site/icon-swap";
 import { Kbd } from "@/components/ui/kbd";
 import { site } from "@/content/site";
@@ -29,7 +38,6 @@ const SHELL =
 const ICON_BUTTON =
   "grid size-[38px] place-items-center rounded-full text-foreground transition-press active:scale-97 hover:bg-muted aria-pressed:text-foreground";
 
-/** Arrow keys move between the toolbar's controls (WAI-ARIA toolbar pattern). */
 const onToolbarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
   if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
     return;
@@ -38,18 +46,19 @@ const onToolbarKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
   const items = [
     ...event.currentTarget.querySelectorAll<HTMLElement>("a, button"),
   ];
+
   const active = document.activeElement;
   const index = active instanceof HTMLElement ? items.indexOf(active) : -1;
   const step = event.key === "ArrowRight" ? 1 : -1;
   const next = items[(index + step + items.length) % items.length];
 
-  if (next) {
+  if (next !== undefined) {
     event.preventDefault();
     next.focus();
   }
 };
 
-const loadTooltip = () => import("@/components/site/dock-tooltip");
+const loadTooltip = async () => await import("@/components/site/dock-tooltip");
 const LazyTooltip = lazy(loadTooltip);
 
 const loadTooltipGroup = async () => {
@@ -60,10 +69,15 @@ const loadTooltipGroup = async () => {
 
 const LazyTooltipGroup = lazy(loadTooltipGroup);
 
-/** True once a mouse has entered the dock: from then on, buttons get real tooltips. */
 const TooltipsReady = createContext(false);
 
-const DockTooltip = ({ label, children }: { label: string; children: ReactElement }) =>
+const DockTooltip = ({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactElement;
+}) =>
   useContext(TooltipsReady) ? (
     <Suspense fallback={children}>
       <LazyTooltip label={label}>{children}</LazyTooltip>
@@ -72,7 +86,13 @@ const DockTooltip = ({ label, children }: { label: string; children: ReactElemen
     children
   );
 
-const DockTooltipScope = ({ ready, children }: { ready: boolean; children: ReactElement }) =>
+const DockTooltipScope = ({
+  ready,
+  children,
+}: {
+  ready: boolean;
+  children: ReactElement;
+}) =>
   ready ? (
     <Suspense fallback={children}>
       <LazyTooltipGroup>{children}</LazyTooltipGroup>
@@ -117,7 +137,7 @@ const CopyEmailButton = () => {
           aria-label="Copy email address"
           className={ICON_BUTTON}
           onClick={() => {
-            copy().catch(() => undefined);
+            copy().catch(() => false);
           }}
           type="button"
           {...hoverProps}
@@ -186,43 +206,44 @@ const DesktopDock = () => {
         }
       }}
       role="toolbar"
+      tabIndex={-1}
     >
       <TooltipsReady value={tooltips}>
-      <DockTooltipScope ready={tooltips}>
-      <>
-      <button
-        aria-haspopup="dialog"
-        className="bg-background/60 text-muted-foreground text-small hover:bg-muted hover:text-foreground flex h-[38px] w-58 items-center gap-2 rounded-full border pr-1.5 pl-3 text-left transition-press active:scale-97"
-        onClick={openSearch}
-        type="button"
-        {...prefetchProps}
-        onPointerEnter={(event) => {
-          prefetchProps.onPointerEnter();
-          hoverProps.onPointerEnter(event);
-        }}
-      >
-        <MagnifyingGlassIcon aria-hidden className="size-4" />
-        <span className="flex-1">Search anything…</span>
-        <Kbd>⌘K</Kbd>
-      </button>
-      <CopyEmailButton />
-      {site.calendar ? (
-        <DockTooltip label="Book a call">
-          <a
-            aria-label="Book a call"
-            className={ICON_BUTTON}
-            href={site.calendar}
-            {...EXTERNAL}
-            {...hoverProps}
-          >
-            <CalendarDotsIcon aria-hidden className="size-[18px]" />
-            <NewTabNote />
-          </a>
-        </DockTooltip>
-      ) : null}
-      <SoundToggleButton />
-      </>
-      </DockTooltipScope>
+        <DockTooltipScope ready={tooltips}>
+          <>
+            <button
+              aria-haspopup="dialog"
+              className="bg-background/60 text-muted-foreground text-small hover:bg-muted hover:text-foreground transition-press flex h-[38px] w-58 items-center gap-2 rounded-full border pr-1.5 pl-3 text-left active:scale-97"
+              onClick={openSearch}
+              type="button"
+              {...prefetchProps}
+              onPointerEnter={(event) => {
+                prefetchProps.onPointerEnter();
+                hoverProps.onPointerEnter(event);
+              }}
+            >
+              <MagnifyingGlassIcon aria-hidden className="size-4" />
+              <span className="flex-1">Search anything…</span>
+              <Kbd>⌘K</Kbd>
+            </button>
+            <CopyEmailButton />
+            {site.calendar ? (
+              <DockTooltip label="Book a call">
+                <a
+                  aria-label="Book a call"
+                  className={ICON_BUTTON}
+                  href={site.calendar}
+                  {...EXTERNAL}
+                  {...hoverProps}
+                >
+                  <CalendarDotsIcon aria-hidden className="size-[18px]" />
+                  <NewTabNote />
+                </a>
+              </DockTooltip>
+            ) : null}
+            <SoundToggleButton />
+          </>
+        </DockTooltipScope>
       </TooltipsReady>
     </div>
   );
@@ -234,7 +255,6 @@ const MOBILE_ITEM =
 const MobileDock = () => {
   const { openSearch, prefetchProps } = useSearch();
   const { play } = useSounds();
-
 
   const tap = () => {
     play("click");

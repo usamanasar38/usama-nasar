@@ -1,6 +1,11 @@
 import type { ReactElement, ReactNode } from "react";
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 /**
  * One provider for the whole dock, so its tooltips form a group: the first waits for the
@@ -15,7 +20,13 @@ export const DockTooltipGroup = ({ children }: { children: ReactNode }) => (
  * are ~20 kB gzip) and loads when a mouse first enters the dock. Never the only label:
  * every trigger keeps its aria-label.
  */
-const DockTooltip = ({ label, children }: { label: string; children: ReactElement }) => (
+const DockTooltip = ({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactElement;
+}) => (
   <Tooltip>
     <TooltipTrigger render={children} />
     <TooltipContent sideOffset={10}>{label}</TooltipContent>

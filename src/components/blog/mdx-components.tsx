@@ -1,48 +1,50 @@
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import { Children, isValidElement, useEffect, useRef, useState } from "react";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import { Children, isValidElement, useRef } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { ImageZoom } from "@/components/kibo-ui/image-zoom";
-import { EXTERNAL, NewTabNote } from "@/components/site/external-note";
+import { EXTERNAL } from "@/components/site/external";
+import { NewTabNote } from "@/components/site/external-note";
 import { IconSwap } from "@/components/site/icon-swap";
 import { Button } from "@/components/ui/button";
-import { CodeBlock, CodeBlockActions, CodeBlockHeader, CodeBlockTitle } from "@/components/ui/code-block";
-import { useSounds } from "@/lib/sound";
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@/components/ui/code-block";
+import { useCopy } from "@/hooks/use-copy";
 
-const COPIED_MS = 1800;
-
-/** Copies the text of the code block it sits in; the highlighted HTML stays build-time. */
 const CopyCodeButton = () => {
   const ref = useRef<HTMLButtonElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const [copied, setCopied] = useState(false);
-  const { play } = useSounds();
-
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const { copied, copy: copyText } = useCopy();
 
   const copy = () => {
-    const code = ref.current?.closest("[data-slot=code-block]")?.querySelector("pre");
-    if (!code) {
-      return;
+    const code = ref.current
+      ?.closest("[data-slot=code-block]")
+      ?.querySelector("pre");
+
+    if (code !== null && code !== undefined) {
+      copyText(code.textContent).catch(() => false);
     }
-    navigator.clipboard
-      .writeText(code.textContent)
-      .then(() => {
-        play("success");
-        setCopied(true);
-        clearTimeout(timer.current);
-        timer.current = setTimeout(() => setCopied(false), COPIED_MS);
-        return undefined;
-      })
-      .catch(() => undefined);
   };
 
   return (
     <>
-      <Button aria-label={copied ? "Copied" : "Copy code"} onClick={copy} ref={ref} size="icon-xs" variant="ghost">
+      <Button
+        aria-label={copied ? "Copied" : "Copy code"}
+        onClick={copy}
+        ref={ref}
+        size="icon-xs"
+        variant="ghost"
+      >
         <IconSwap swapKey={copied ? "check" : "copy"}>
-          {copied ? <CheckIcon aria-hidden className="text-brand" /> : <CopyIcon aria-hidden />}
+          {copied ? (
+            <CheckIcon aria-hidden className="text-brand" />
+          ) : (
+            <CopyIcon aria-hidden />
+          )}
         </IconSwap>
       </Button>
       <span aria-live="polite" className="sr-only">
@@ -52,26 +54,36 @@ const CopyCodeButton = () => {
   );
 };
 
-type ElementWithProps = ReactElement<Record<string, unknown> & { children?: ReactNode }>;
+interface FigurePartProps {
+  children?: ReactNode;
+  "data-language"?: string;
+  "data-rehype-pretty-code-title"?: string;
+}
 
-/**
- * rehype-pretty-code emits <figure data-rehype-pretty-code-figure> with an optional
- * <figcaption data-rehype-pretty-code-title> and the highlighted <pre>. Wrap it in the
- * shadcn CodeBlock shell for the header, file name and copy button.
- */
-const Figure = ({ children, ...props }: ComponentProps<"figure">) => {
+/** Code figure from rehype-pretty-code, wrapped in the CodeBlock shell with a title and copy button. */
+export const Figure = ({ children, ...props }: ComponentProps<"figure">) => {
   if (!("data-rehype-pretty-code-figure" in props)) {
     return <figure {...props}>{children}</figure>;
   }
-  const parts = Children.toArray(children).filter(isValidElement) as ElementWithProps[];
-  const caption = parts.find((part) => "data-rehype-pretty-code-title" in part.props);
+
+  // oxlint-disable-next-line react/no-react-children -- MDX hands the figure's caption and <pre> over as children
+  const parts = Children.toArray(children).filter((part) =>
+    isValidElement<FigurePartProps>(part)
+  );
+
+  const caption = parts.find(
+    (part) => "data-rehype-pretty-code-title" in part.props
+  );
+
   const pre = parts.find((part) => part.type === "pre");
-  const language = typeof pre?.props["data-language"] === "string" ? pre.props["data-language"] : undefined;
+  const language = pre?.props["data-language"];
 
   return (
     <CodeBlock size="sm">
-      <CodeBlockHeader className="border-b px-3 py-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:pt-2">
-        <CodeBlockTitle>{caption?.props.children ?? language ?? "code"}</CodeBlockTitle>
+      <CodeBlockHeader variant="bar">
+        <CodeBlockTitle>
+          {caption?.props.children ?? language ?? "code"}
+        </CodeBlockTitle>
         <CodeBlockActions>
           <CopyCodeButton />
         </CodeBlockActions>
@@ -81,7 +93,12 @@ const Figure = ({ children, ...props }: ComponentProps<"figure">) => {
   );
 };
 
-const Anchor = ({ href = "", children, ...props }: ComponentProps<"a">) => {
+/** Internal links go through the router; external ones open in a new tab. */
+export const Anchor = ({
+  href = "",
+  children,
+  ...props
+}: ComponentProps<"a">) => {
   if (href.startsWith("/") && !href.startsWith("//")) {
     return (
       <Link to={href} {...props}>
@@ -89,6 +106,7 @@ const Anchor = ({ href = "", children, ...props }: ComponentProps<"a">) => {
       </Link>
     );
   }
+
   if (href.startsWith("#")) {
     return (
       <a href={href} {...props}>
@@ -96,6 +114,7 @@ const Anchor = ({ href = "", children, ...props }: ComponentProps<"a">) => {
       </a>
     );
   }
+
   return (
     <a href={href} {...props} {...EXTERNAL}>
       {children}
@@ -104,7 +123,13 @@ const Anchor = ({ href = "", children, ...props }: ComponentProps<"a">) => {
   );
 };
 
-const Image = ({ alt = "", width, height, ...props }: ComponentProps<"img">) => (
+/** Lazy, zoomable post image. */
+export const Image = ({
+  alt = "",
+  width,
+  height,
+  ...props
+}: ComponentProps<"img">) => (
   <ImageZoom>
     <img
       alt={alt}
@@ -118,22 +143,18 @@ const Image = ({ alt = "", width, height, ...props }: ComponentProps<"img">) => 
   </ImageZoom>
 );
 
-const Table = (props: ComponentProps<"table">) => (
+/** Table in a horizontally scrolling wrapper. */
+export const Table = (props: ComponentProps<"table">) => (
   <div className="table-wrap">
     <table {...props} />
   </div>
 );
 
-/** Markdown wraps a lone image in <p>; ImageZoom renders block elements, so drop the <p>. */
-const Paragraph = ({ children, ...props }: ComponentProps<"p">) => {
-  const parts = Children.toArray(children).filter(
-    (part) => !(typeof part === "string" && part.trim() === "")
-  );
-  const [only] = parts;
-  if (parts.length === 1 && isValidElement(only) && only.type === Image) {
+/** Paragraph that drops the <p> around a lone image, since ImageZoom renders block elements. */
+export const Paragraph = ({ children, ...props }: ComponentProps<"p">) => {
+  if (isValidElement(children) && children.type === Image) {
     return <div className="flex flex-col">{children}</div>;
   }
+
   return <p {...props}>{children}</p>;
 };
-
-export const mdxComponents = { a: Anchor, figure: Figure, img: Image, p: Paragraph, table: Table };

@@ -8,7 +8,8 @@ import {
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 
-import { EXTERNAL, NewTabNote } from "@/components/site/external-note";
+import { EXTERNAL } from "@/components/site/external";
+import { NewTabNote } from "@/components/site/external-note";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Badge } from "@/components/ui/badge";
 import type { StackGroup } from "@/lib/portfolio.functions";

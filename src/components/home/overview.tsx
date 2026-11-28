@@ -2,9 +2,9 @@ import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 
+import { IconSwap } from "@/components/site/icon-swap";
 import { ICONS } from "@/components/site/icons";
 import type { IconName } from "@/components/site/icons";
-import { IconSwap } from "@/components/site/icon-swap";
 import { SectionHeading } from "@/components/site/section-heading";
 import { site } from "@/content/site";
 import { USER } from "@/features/portfolio/data/user";
@@ -76,7 +76,7 @@ const CopyButton = ({ value, what }: { value: string; what: string }) => {
     <>
       <button
         aria-label={`Copy ${what}`}
-        className="text-muted-foreground hover:bg-muted hover:text-foreground relative -my-1 grid size-7 shrink-0 place-items-center rounded-full transition-press active:scale-97 after:absolute after:-inset-2"
+        className="text-muted-foreground hover:bg-muted hover:text-foreground transition-press relative -my-1 grid size-7 shrink-0 place-items-center rounded-full after:absolute after:-inset-2 active:scale-97"
         onClick={() => {
           copy(value).catch(() => false);
         }}

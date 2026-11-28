@@ -1,14 +1,12 @@
-import type { ThemedSrc } from "@/features/portfolio/types/common"
+import type { ThemedSrc } from "@/features/portfolio/types/common";
 
 /** Normalises a ThemedSrc to both variants (a plain string serves both themes). */
-export function resolveThemedSrc(src: ThemedSrc): { light: string; dark: string } {
-  return typeof src === "string" ? { light: src, dark: src } : src
-}
+export const resolveThemedSrc = (src: ThemedSrc) =>
+  src instanceof Object ? src : { dark: src, light: src };
 
 /** True when the light and dark files differ, i.e. two <img> tags are needed. */
-export function isThemed(src: ThemedSrc): src is { light: string; dark: string } {
-  return typeof src !== "string" && src.light !== src.dark
-}
+export const isThemed = (src: ThemedSrc) =>
+  src instanceof Object && src.light !== src.dark;
 
 /**
  * Class names for the two <img> tags that render a themed image. The app
@@ -23,4 +21,4 @@ export function isThemed(src: ThemedSrc): src is { light: string; dark: string }
 export const THEMED_IMG = {
   light: "dark:hidden",
   dark: "hidden dark:block",
-} as const
+} as const;

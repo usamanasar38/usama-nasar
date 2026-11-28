@@ -47,7 +47,6 @@ const SOUNDS: Record<
   success: { asset: "successChimeSound", rate: 1, volume: 0.4 },
 };
 
-/** Pentatonic run for the contact links: note(0), note(1), … */
 const NOTE_RATES = [1, 1.125, 1.25, 1.5, 1.667];
 const NOTE_VOLUME = 0.35;
 const HOVER_THROTTLE_MS = 45;
@@ -63,13 +62,18 @@ const readEnabled = () => {
   }
 };
 
-const writeEnabled = (enabled: boolean) => {
+const saveEnabled = (enabled: boolean) => {
   try {
     localStorage.setItem(STORAGE_KEY, enabled ? "on" : "off");
-  } catch {
-    // Blocked storage: the setting lasts for this page view only.
-  }
 
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const writeEnabled = (enabled: boolean) => {
+  saveEnabled(enabled);
   window.dispatchEvent(new Event(CHANGE_EVENT));
 };
 
@@ -91,14 +95,13 @@ const subscribe = (onChange: () => void) => {
 
 const getServerSnapshot = () => false;
 
-const loadAssets = () => import("@/lib/sound-assets");
+const loadAssets = async () => await import("@/lib/sound-assets");
 
 interface SoundContextValue {
   enabled: boolean;
   toggle: () => void;
   play: (name: SoundName) => void;
   note: (index: number) => void;
-  /** Spread on interactive elements: plays "hover" for mouse pointers only (not taps). */
   hoverProps: { onPointerEnter: (event: PointerEvent) => void };
 }
 
@@ -110,6 +113,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
     readEnabled,
     getServerSnapshot
   );
+
   const assets = useRef<Assets | null>(null);
   const lastHover = useRef(0);
 
@@ -120,11 +124,10 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
       loadAssets()
         .then((module) => {
           assets.current = module;
+
           return module;
         })
-        .catch(() => {
-          // Sounds are decoration; failing to load them must never break the page.
-        });
+        .catch(() => false);
     };
 
     window.addEventListener("pointerdown", load, {
@@ -149,9 +152,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
 
       loaded
         .playSound(loaded[asset].dataUri, { playbackRate, volume })
-        .catch(() => {
-          // Ignore autoplay or decode failures.
-        });
+        .catch(() => false);
     },
     []
   );

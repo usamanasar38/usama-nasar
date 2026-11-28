@@ -1,4 +1,4 @@
-import type { Certification } from "@/features/portfolio/types/certifications"
+import type { Certification } from "@/features/portfolio/types/certifications";
 
 /** Newest first. Add credentialURL when a public verification link exists. */
 export const CERTIFICATIONS: Certification[] = [
@@ -19,4 +19,4 @@ export const CERTIFICATIONS: Certification[] = [
     issueDate: "2019",
     credentialID: "",
   },
-]
+];

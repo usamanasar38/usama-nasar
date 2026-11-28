@@ -7,9 +7,7 @@
 
 ## Problem
 
-As the sun sinks, its rays fade, shrink to 50% and also rotate up to −30°. The sun doesn't spin as it
-sets; the rotation adds motion that carries no meaning and competes with the arc movement, which is the
-part that tells the story. Fading and shrinking already show the light dimming.
+As the sun sinks, its rays fade, shrink to 50% and also rotate up to −30°. The sun doesn't spin as it sets; the rotation adds motion that carries no meaning and competes with the arc movement, which is the part that tells the story. Fading and shrinking already show the light dimming.
 
 ## Where
 
@@ -25,19 +23,18 @@ const RAY_TURN = -30;
 ```
 
 ```tsx
-  parts.rays.style.transform = `translate(12px, 12px) rotate(${(1 - rays) * RAY_TURN}deg) scale(${RAY_MIN_SCALE + (1 - RAY_MIN_SCALE) * rays}) translate(-12px, -12px)`;
+parts.rays.style.transform = `translate(12px, 12px) rotate(${(1 - rays) * RAY_TURN}deg) scale(${RAY_MIN_SCALE + (1 - RAY_MIN_SCALE) * rays}) translate(-12px, -12px)`;
 ```
 
 ## Target
 
 ```tsx
-  parts.rays.style.transform = `translate(12px, 12px) scale(${RAY_MIN_SCALE + (1 - RAY_MIN_SCALE) * rays}) translate(-12px, -12px)`;
+parts.rays.style.transform = `translate(12px, 12px) scale(${RAY_MIN_SCALE + (1 - RAY_MIN_SCALE) * rays}) translate(-12px, -12px)`;
 ```
 
 and delete `const RAY_TURN = -30;`.
 
-**Why:** scale (to 0.5) plus opacity is enough to show the rays drawing in; rotation on an element that
-is already moving along an arc makes two motions where one tells the story.
+**Why:** scale (to 0.5) plus opacity is enough to show the rays drawing in; rotation on an element that is already moving along an arc makes two motions where one tells the story.
 
 ## Steps
 
@@ -52,10 +49,13 @@ is already moving along an arc makes two motions where one tells the story.
 ## Verification
 
 **Build**
+
 - [ ] Lint, typecheck and build pass.
 
 **Behavior**
+
 - [ ] Toggle the theme: the rays shrink and fade as the sun sets and grow back as it rises, without turning.
 
 **Feel**
+
 - [ ] Record and scrub: the sun should read as one object sliding along its arc.

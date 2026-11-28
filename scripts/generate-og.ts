@@ -101,7 +101,11 @@ const card = (theme: Theme, tileSrc: string) =>
         "div",
         {
           key: "text",
-          style: { display: "flex", flexDirection: "column", marginTop: "auto" },
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            marginTop: "auto",
+          },
         },
         div(
           {

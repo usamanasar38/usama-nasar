@@ -1,13 +1,13 @@
 import { defineConfig } from "oxlint";
-import core from "ultracite/oxlint/core";
-import react from "ultracite/oxlint/react";
-import tanstack from "ultracite/oxlint/tanstack";
-import vitest from "ultracite/oxlint/vitest";
-import { jsPluginSettings, selectJsPlugins } from "ultracite/oxlint/js-plugins";
-import tanstackJsPlugins from "ultracite/oxlint/tanstack/js-plugins";
-import shadcn from "ultracite/oxlint/shadcn";
-import landmines from "ultracite/oxlint/landmines";
 import antiSlop from "ultracite/oxlint/anti-slop";
+import core from "ultracite/oxlint/core";
+import { jsPluginSettings, selectJsPlugins } from "ultracite/oxlint/js-plugins";
+import landmines from "ultracite/oxlint/landmines";
+import react from "ultracite/oxlint/react";
+import shadcn from "ultracite/oxlint/shadcn";
+import tanstack from "ultracite/oxlint/tanstack";
+import tanstackJsPlugins from "ultracite/oxlint/tanstack/js-plugins";
+import vitest from "ultracite/oxlint/vitest";
 
 const jsPlugins = selectJsPlugins(["react-doctor"]);
 
@@ -26,8 +26,13 @@ export default defineConfig({
   ],
   ignorePatterns: [
     ...core.ignorePatterns,
-    // Vendored registry code (shadcn, Kibo UI, soundcn): re-installs overwrite it.
     ".agents/**",
+    ".claude/**",
+    ".codex/**",
+    ".cursor/**",
+    ".gemini/**",
+    ".opencode/**",
+    ".commandcode/**",
     "src/components/ui/**",
     "src/components/kibo-ui/**",
     "src/hooks/use-sound.ts",

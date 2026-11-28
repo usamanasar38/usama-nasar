@@ -1,52 +1,66 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
-import { blogJsonLd, blogPostingJsonLd, breadcrumbListJsonLd } from "@/config/json-ld";
+import {
+  blogJsonLd,
+  blogPostingJsonLd,
+  breadcrumbListJsonLd,
+} from "@/config/json-ld";
 import { coverUrl } from "@/lib/covers";
 import { allTags, publishedPosts, summarise } from "@/lib/posts.server";
 import { jsonLdScript } from "@/lib/seo";
 
 export type { PostSummary } from "@/lib/posts.server";
 
-/**
- * Blog data for loaders and the search palette. These run on the server (during SSR and
- * prerendering, or as RPC on client navigation), so post bodies and JSON-LD builders never
- * ship in the client bundle; only what a page renders is serialised into it.
- */
-
-/** Cover (resolved) or the generated /og/<slug>.png. */
 const ogImage = (post: { slug: string; cover?: string }) =>
   coverUrl(post.cover) ?? `/og/${post.slug}.png`;
 
+/** Published post summaries, for the search palette. Runs on the server only. */
 export const getPosts = createServerFn({ method: "GET" }).handler(() =>
   publishedPosts().map(summarise)
 );
 
+/** Posts for /blog, optionally filtered by tag, with the Blog JSON-LD. */
 export const getBlogIndex = createServerFn({ method: "GET" })
   .validator((input: { tag?: string }) => input)
   .handler(({ data }) => {
     const tags = allTags();
-    const tag = data.tag !== undefined && tags.includes(data.tag) ? data.tag : undefined;
+
+    const tag =
+      data.tag !== undefined && tags.includes(data.tag) ? data.tag : undefined;
+
     const all = publishedPosts();
-    const posts = all.filter((post) => tag === undefined || post.tags.includes(tag)).map(summarise);
+
+    const posts = all.flatMap((post) =>
+      tag === undefined || post.tags.includes(tag) ? [summarise(post)] : []
+    );
+
     const jsonLd = jsonLdScript(
-      blogJsonLd(all.map((post) => ({ ...summarise(post), image: ogImage(post) })))
+      blogJsonLd(
+        all.map((post) => ({ ...summarise(post), image: ogImage(post) }))
+      )
     ).children;
+
     return { jsonLd, posts, tag, tags };
   });
 
+/** One post with its body, neighbours and JSON-LD; 404s for unknown slugs. */
 export const getPost = createServerFn({ method: "GET" })
   .validator((input: { slug: string }) => input)
   .handler(({ data }) => {
     const posts = publishedPosts();
     const index = posts.findIndex((post) => post.slug === data.slug);
     const post = posts[index];
-    if (!post) {
+
+    if (post === undefined) {
+      // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router's notFound() is designed to be thrown
       throw notFound();
     }
+
     const newer = posts[index - 1];
     const older = posts[index + 1];
     const image = ogImage(post);
+
     return {
       ...summarise(post),
       body: post.body,
@@ -59,7 +73,9 @@ export const getPost = createServerFn({ method: "GET" })
           { href: `/blog/${post.slug}`, name: post.title },
         ]),
       ].map((item) => jsonLdScript(item).children),
-      next: newer ? { slug: newer.slug, title: newer.title } : null,
-      previous: older ? { slug: older.slug, title: older.title } : null,
+      next:
+        newer === undefined ? null : { slug: newer.slug, title: newer.title },
+      previous:
+        older === undefined ? null : { slug: older.slug, title: older.title },
     };
   });

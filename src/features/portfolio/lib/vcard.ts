@@ -1,13 +1,13 @@
-import { SITE_INFO } from "@/config/site"
-import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
-import { USER } from "@/features/portfolio/data/user"
-import { decodeB64 } from "@/features/portfolio/lib/format"
+import { SITE_INFO } from "@/config/site";
+import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
+import { USER } from "@/features/portfolio/data/user";
+import { decodeB64 } from "@/features/portfolio/lib/format";
 
 /**
  * vCard 4.0 for a "Save contact" action (/vcard route, text/vcard).
  * Built on the server; the email and phone are only decoded here.
  */
-export function buildVCard() {
+export const buildVCard = () => {
   const lines = [
     "BEGIN:VCARD",
     "VERSION:4.0",
@@ -21,6 +21,7 @@ export function buildVCard() {
     ...SOCIAL_LINKS.map((s) => `X-SOCIALPROFILE;TYPE=${s.name}:${s.href}`),
     `NOTE:${USER.bio}`,
     "END:VCARD",
-  ]
-  return lines.join("\r\n")
-}
+  ];
+
+  return lines.join("\r\n");
+};

@@ -1,6 +1,6 @@
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { useId, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { ReactElement } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useSounds } from "@/lib/sound";
@@ -13,7 +13,7 @@ interface ShowMoreProps<T> {
   /** Screen-reader noun for the button: "Show all 6 projects". */
   label: string;
   /** Renders a slice. `part` is "visible" for the first items, "hidden" for the rest. */
-  children: (items: T[], part: "visible" | "hidden") => ReactNode;
+  children: (items: T[], part: "visible" | "hidden") => ReactElement;
 }
 
 /**
@@ -95,7 +95,7 @@ export const ShowMore = <T,>({
           <CaretDownIcon
             aria-hidden
             className={cn(
-              "size-3.5 transition-transform duration-200 ease-in-out-quint motion-reduce:transition-none",
+              "ease-in-out-quint size-3.5 transition-transform duration-200 motion-reduce:transition-none",
               open && "rotate-180"
             )}
           />

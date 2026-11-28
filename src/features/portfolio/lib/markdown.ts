@@ -1,53 +1,80 @@
-import { absoluteUrl, SITE_INFO } from "@/config/site"
-import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
-import { EDUCATION } from "@/features/portfolio/data/education"
-import { EXPERIENCES } from "@/features/portfolio/data/experiences"
-import { OPEN_SOURCE } from "@/features/portfolio/data/open-source"
-import { PROJECTS } from "@/features/portfolio/data/projects"
-import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
-import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
-import { USER } from "@/features/portfolio/data/user"
-import { decodeB64, formatPeriod } from "@/features/portfolio/lib/format"
+import { absoluteUrl, SITE_INFO } from "@/config/site";
+import { CERTIFICATIONS } from "@/features/portfolio/data/certifications";
+import { EDUCATION } from "@/features/portfolio/data/education";
+import { EXPERIENCES } from "@/features/portfolio/data/experiences";
+import { OPEN_SOURCE } from "@/features/portfolio/data/open-source";
+import { PROJECTS } from "@/features/portfolio/data/projects";
+import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
+import { TECH_STACK } from "@/features/portfolio/data/tech-stack";
+import { USER } from "@/features/portfolio/data/user";
+import { decodeB64, formatPeriod } from "@/features/portfolio/lib/format";
 
 /**
- * Markdown versions of each portfolio section, for LLMs and AI search.
- * Served by server routes: /about.md, /experience.md, /projects.md,
- * /education.md, /recognition.md, /llms.txt, /llms-full.txt (see INTEGRATION.md).
- * Mirrors chanhdai.com's app/(llms) routes.
+ * A blog post as the llms.txt routes need it. The markdown versions of each portfolio
+ * section below are served by /about.md, /experience.md, /projects.md, /education.md,
+ * /recognition.md, /llms.txt and /llms-full.txt, for LLMs and AI search.
  */
-
-export type LlmsPost = {
-  slug: string
-  title: string
-  description: string
-  date: string
+export interface LlmsPost {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
   /** Raw markdown body, only needed for llms-full.txt */
-  raw?: string
+  raw?: string;
 }
+
+const CORE_CATEGORIES = new Set(["Frontend", "Styling"]);
+
+const when = (value: string | undefined, render: (value: string) => string) =>
+  value === undefined || value === "" ? "" : render(value);
+
+const groupBy = <T>(items: T[], key: (item: T) => string) => {
+  const map = new Map<string, T[]>();
+
+  for (const item of items) {
+    const group = key(item);
+
+    map.set(group, [...(map.get(group) ?? []), item]);
+  }
+
+  return [...map.entries()];
+};
 
 const currentRole = () => {
-  const company = EXPERIENCES.find((e) => e.isCurrentEmployer)
-  const position = company?.positions[0]
-  return position ? `${position.title} · ${company.companyName} (${formatPeriod(position.employmentPeriod)})` : undefined
-}
+  const company = EXPERIENCES.find((e) => e.isCurrentEmployer === true);
+  const position = company?.positions[0];
 
-/** Key facts as a list, shared by /about.md and /llms.txt so AI answers get them first. */
-function atAGlance() {
+  return position === undefined || company === undefined
+    ? undefined
+    : `${position.title} · ${company.companyName} (${formatPeriod(position.employmentPeriod)})`;
+};
+
+const coreStack = () =>
+  TECH_STACK.flatMap((t) =>
+    t.isFeatured === true && CORE_CATEGORIES.has(t.categories[0] ?? "")
+      ? [t.title]
+      : []
+  ).join(", ");
+
+const atAGlance = () => {
+  const role = currentRole();
+
   const facts = [
     `Role: ${USER.jobTitle}`,
     "Experience: 7+ years",
     `Based in: ${USER.address} (${USER.timeZone}, UTC+5)`,
-    currentRole() ? `Currently: ${currentRole()}` : undefined,
+    ...(role === undefined ? [] : [`Currently: ${role}`]),
     `Open to work: ${USER.availableForWork ? "yes, senior frontend roles and contracts" : "no"}`,
-    `Core stack: TypeScript, ${TECH_STACK.filter((t) => t.isFeatured && ["Frontend", "Styling"].includes(t.categories[0] ?? "")).map((t) => t.title).join(", ")}`,
+    `Core stack: TypeScript, ${coreStack()}`,
     `Email: ${decodeB64(USER.emailB64)}`,
     `Website: ${SITE_INFO.url}`,
-  ]
-  return facts.filter(Boolean).map((fact) => `- ${fact}`).join("\n")
-}
+  ];
 
-export function aboutMarkdown() {
-  return `# About ${USER.displayName}
+  return facts.map((fact) => `- ${fact}`).join("\n");
+};
+
+/** /about.md: bio, key facts, links and the grouped tech stack. */
+export const aboutMarkdown = () => `# About ${USER.displayName}
 
 ${USER.jobTitle} · ${USER.address}
 
@@ -71,91 +98,101 @@ ${SOCIAL_LINKS.map((s) => `- ${s.title}: ${s.href}`).join("\n")}
 ## Tech stack
 
 ${groupBy(TECH_STACK, (t) => t.categories[0] ?? "Other")
-  .map(([category, items]) => `- ${category}: ${items.map((t) => t.title).join(", ")}`)
+  .map(
+    ([category, items]) =>
+      `- ${category}: ${items.map((t) => t.title).join(", ")}`
+  )
   .join("\n")}
-`
-}
+`;
 
-export function experienceMarkdown() {
-  return `# Experience
+/** /experience.md: every position with its period, location and outcomes. */
+export const experienceMarkdown = () => `# Experience
 
 ${EXPERIENCES.flatMap((company) =>
   company.positions.map((position) => {
-    const where = [company.location, company.locationType].filter(Boolean).join(" · ")
-    const skills = position.skills?.join(", ") || "N/A"
+    const where = [company.location, company.locationType]
+      .filter((part) => part !== undefined && part !== "")
+      .join(" · ");
+
+    const skills = position.skills?.join(", ") ?? "N/A";
+
     return `## ${position.title} | ${company.companyName}
 
-Duration: ${formatPeriod(position.employmentPeriod)}${where ? `\n\nLocation: ${where}` : ""}${company.companyWebsite ? `\n\nWebsite: ${company.companyWebsite}` : ""}
+Duration: ${formatPeriod(position.employmentPeriod)}${when(where, (v) => `\n\nLocation: ${v}`)}${when(company.companyWebsite, (v) => `\n\nWebsite: ${v}`)}
 
 Skills: ${skills}
 
-${position.description?.trim() ?? ""}`
-  }),
+${position.description?.trim() ?? ""}`;
+  })
 ).join("\n\n")}
-`
-}
+`;
 
 const projectCompany = (experienceId?: string) => {
-  const company = EXPERIENCES.find((e) => e.id === experienceId)
-  const title = company?.positions[0]?.title
-  return company ? [company.companyName, title].filter(Boolean).join(", as ") : undefined
-}
+  const company = EXPERIENCES.find((e) => e.id === experienceId);
+  const title = company?.positions[0]?.title;
 
-export function projectsMarkdown() {
-  return `# Projects
+  if (company === undefined) {
+    return "";
+  }
+
+  return title === undefined
+    ? company.companyName
+    : `${company.companyName}, as ${title}`;
+};
+
+/** /projects.md: projects, where they were built, and open-source work. */
+export const projectsMarkdown = () => `# Projects
 
 ${PROJECTS.map(
   (p) => `## ${p.title}
 
-Period: ${formatPeriod(p.period)}${projectCompany(p.experienceId) ? `\n\nBuilt at: ${projectCompany(p.experienceId)}` : ""}${p.link ? `\n\nLink: ${p.link}` : ""}
+Period: ${formatPeriod(p.period)}${when(projectCompany(p.experienceId), (v) => `\n\nBuilt at: ${v}`)}${when(p.link, (v) => `\n\nLink: ${v}`)}
 
 Skills: ${p.skills.join(", ")}
 
-${p.description?.trim() ?? ""}`,
+${p.description?.trim() ?? ""}`
 ).join("\n\n")}
 
 # Open source
 
 ${OPEN_SOURCE.map(
-  (o) => `## ${o.project} — ${o.title}${o.highlight ? ` (${o.highlight})` : ""}
+  (o) => `## ${o.project} — ${o.title}${when(o.highlight, (v) => ` (${v})`)}
 
 Repository: ${o.repo}
 
-${o.description}`,
+${o.description}`
 ).join("\n\n")}
-`
-}
+`;
 
-export function educationMarkdown() {
-  return `# Education
+/** /education.md: degrees with school, period and location. */
+export const educationMarkdown = () => `# Education
 
 ${EDUCATION.map(
-  (e) => `## ${[e.degree, e.fieldOfStudy].filter(Boolean).join(" in ")} | ${e.school}
+  (
+    e
+  ) => `## ${[e.degree, e.fieldOfStudy].filter((part) => part !== undefined && part !== "").join(" in ")} | ${e.school}
 
-Duration: ${formatPeriod(e.period)}${e.location ? `\n\nLocation: ${e.location}` : ""}${e.description ? `\n\n${e.description.trim()}` : ""}`,
+Duration: ${formatPeriod(e.period)}${when(e.location, (v) => `\n\nLocation: ${v}`)}${when(e.description, (v) => `\n\n${v.trim()}`)}`
 ).join("\n\n")}
-`
-}
+`;
 
-export function recognitionMarkdown() {
-  return `# Recognition
+/** /recognition.md: certifications, courses and open-source contributions. */
+export const recognitionMarkdown = () => `# Recognition
 
 ## Certifications and courses
 
 ${CERTIFICATIONS.map(
   (c) =>
-    `- ${c.title} — ${c.issuer}${c.instructor ? ` (${c.instructor})` : ""}, ${c.issueDate}${c.credentialURL ? ` · ${c.credentialURL}` : ""}${c.description ? `\n  ${c.description}` : ""}`,
+    `- ${c.title} — ${c.issuer}${when(c.instructor, (v) => ` (${v})`)}, ${c.issueDate}${when(c.credentialURL, (v) => ` · ${v}`)}${when(c.description, (v) => `\n  ${v}`)}`
 ).join("\n")}
 
 ## Open source
 
-${OPEN_SOURCE.map((o) => `- ${o.project}${o.highlight ? ` (${o.highlight})` : ""}: ${o.repo}`).join("\n")}
-`
-}
+${OPEN_SOURCE.map((o) => `- ${o.project}${when(o.highlight, (v) => ` (${v})`)}: ${o.repo}`).join("\n")}
+`;
 
 /** llmstxt.org shape: H1, blockquote summary, then link lists. */
-export function llmsTxt(posts: LlmsPost[]) {
-  return `# ${SITE_INFO.name}
+export const llmsTxt = (posts: LlmsPost[]) => `# ${SITE_INFO.name}
 
 > ${USER.jobTitle} with 7+ years of experience, based in ${USER.address}. ${USER.bio}
 
@@ -173,32 +210,25 @@ ${atAGlance()}
 
 ## Blog
 
-${posts.length ? posts.map((p) => `- [${p.title}](${absoluteUrl(`/blog/${p.slug}.md`)}): ${p.description}`).join("\n") : "- No posts yet."}
+${posts.length > 0 ? posts.map((p) => `- [${p.title}](${absoluteUrl(`/blog/${p.slug}.md`)}): ${p.description}`).join("\n") : "- No posts yet."}
 
 ## Optional
 
 ${SOCIAL_LINKS.map((s) => `- [${s.title}](${s.href})`).join("\n")}
 - [Résumé](${USER.resume.default})
-`
-}
+`;
 
-export function llmsFullTxt(posts: LlmsPost[]) {
-  return [
+/** /llms-full.txt: every section and every post body in one file. */
+export const llmsFullTxt = (posts: LlmsPost[]) =>
+  [
     aboutMarkdown(),
     experienceMarkdown(),
     projectsMarkdown(),
     educationMarkdown(),
     recognitionMarkdown(),
     "# Blog\n",
-    ...posts.map((p) => `## ${p.title}\n\n${p.date} · ${absoluteUrl(`/blog/${p.slug}`)}\n\n${(p.raw ?? p.description).trim()}\n`),
-  ].join("\n")
-}
-
-function groupBy<T>(items: T[], key: (item: T) => string): [string, T[]][] {
-  const map = new Map<string, T[]>()
-  for (const item of items) {
-    const k = key(item)
-    map.set(k, [...(map.get(k) ?? []), item])
-  }
-  return [...map.entries()]
-}
+    ...posts.map(
+      (p) =>
+        `## ${p.title}\n\n${p.date} · ${absoluteUrl(`/blog/${p.slug}`)}\n\n${(p.raw ?? p.description).trim()}\n`
+    ),
+  ].join("\n");

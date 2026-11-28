@@ -9,7 +9,11 @@ draft: true
 export const Counter = () => {
   const [count, setCount] = React.useState(0);
   return (
-    <button type="button" className="inline-flex h-9 items-center rounded-full border px-4 text-small transition-colors hover:bg-muted" onClick={() => setCount((c) => c + 1)}>
+    <button
+      type="button"
+      className="inline-flex h-9 items-center rounded-full border px-4 text-small transition-colors hover:bg-muted"
+      onClick={() => setCount((c) => c + 1)}
+    >
       Clicked {count} {count === 1 ? "time" : "times"}
     </button>
   );
@@ -30,7 +34,7 @@ export const Counter = () => {
 
 ## Table
 
-| Format | Use it for |
-| ------ | ---------- |
-| `.md`  | Most posts |
+| Format | Use it for                  |
+| ------ | --------------------------- |
+| `.md`  | Most posts                  |
 | `.mdx` | Posts that need a component |

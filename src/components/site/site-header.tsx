@@ -12,13 +12,16 @@ const NAV_LINK =
   "inline-flex h-9 items-center rounded-full px-3.5 text-small text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground aria-[current=page]:text-foreground";
 
 export const SiteHeader = () => {
-  const pending = useRouterState({ select: (state) => state.status === "pending" });
+  const pending = useRouterState({
+    select: (state) => state.status === "pending",
+  });
+
   const { openSearch, prefetchProps } = useSearch();
   const { hoverProps } = useSounds();
 
   return (
-    <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 md:px-6">
+    <header className="bg-background/80 sticky top-0 z-40 backdrop-blur-md">
+      <div className="max-w-site mx-auto flex h-16 items-center justify-between gap-4 px-5 md:px-6">
         <Link
           aria-label="Usama Nasar, home"
           className="group -mx-1 flex h-11 items-center gap-2.5 rounded-full px-1"
@@ -27,11 +30,11 @@ export const SiteHeader = () => {
         >
           <Logo
             animate
-            className="size-[26px] text-foreground transition-colors duration-150 group-hover:text-brand"
+            className="text-foreground group-hover:text-brand size-[26px] transition-colors duration-150"
             pending={pending}
             title=""
           />
-          <span className="font-medium font-mono text-small">usama nasar</span>
+          <span className="text-small font-mono font-medium">usama nasar</span>
         </Link>
 
         <span aria-live="polite" className="sr-only">
@@ -40,8 +43,13 @@ export const SiteHeader = () => {
 
         <div className="hidden items-center gap-1 md:flex">
           <nav aria-label="Main" className="flex items-center gap-1">
-            <Link className={NAV_LINK} hash="projects"
-              activeOptions={{ includeHash: true }} to="/" {...hoverProps}>
+            <Link
+              className={NAV_LINK}
+              hash="projects"
+              activeOptions={{ includeHash: true }}
+              to="/"
+              {...hoverProps}
+            >
               projects
             </Link>
             <Link className={NAV_LINK} to="/blog" {...hoverProps}>
@@ -51,7 +59,7 @@ export const SiteHeader = () => {
           <button
             aria-haspopup="dialog"
             aria-keyshortcuts="Meta+K Control+K /"
-            className="ml-1.5 inline-flex h-9 items-center gap-2 rounded-full border pr-1.5 pl-3 text-muted-foreground text-small transition-colors duration-150 hover:bg-muted hover:text-foreground"
+            className="text-muted-foreground text-small hover:bg-muted hover:text-foreground ml-1.5 inline-flex h-9 items-center gap-2 rounded-full border pr-1.5 pl-3 transition-colors duration-150"
             onClick={openSearch}
             type="button"
             {...prefetchProps}

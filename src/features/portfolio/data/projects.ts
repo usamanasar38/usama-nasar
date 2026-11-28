@@ -6,9 +6,9 @@ import {
   GraduationCapIcon,
   SquaresFourIcon,
   StackIcon,
-} from "@phosphor-icons/react"
+} from "@phosphor-icons/react";
 
-import type { Project } from "@/features/portfolio/types/projects"
+import type { Project } from "@/features/portfolio/types/projects";
 
 /**
  * Newest first. The home page lists the featured projects first (4 visible),
@@ -33,7 +33,15 @@ export const PROJECTS: Project[] = [
     title: "Rehani Soko",
     period: { start: "08.2024", end: "02.2025" },
     link: "https://rehanisoko.com",
-    skills: ["Nuxt 3", "Vue.js", "TypeScript", "SSR", "Pinia", "Tailwind CSS", "Team Leadership"],
+    skills: [
+      "Nuxt 3",
+      "Vue.js",
+      "TypeScript",
+      "SSR",
+      "Pinia",
+      "Tailwind CSS",
+      "Team Leadership",
+    ],
     description: `Property marketplace connecting buyers, sellers, renters and agents across Africa. I was the Lead Front-End Engineer.
 - Moved the app to SSR in Nuxt 3, cutting page load time from 6s to 2.5s and lifting retention by 15%.
 - Led a team of 6 frontend engineers, raising development velocity by 30% through process automation and faster code reviews.
@@ -48,7 +56,15 @@ export const PROJECTS: Project[] = [
     period: { start: "12.2021", end: "12.2024" },
     link: "https://lovebonito.com",
     experienceId: "love-bonito",
-    skills: ["Next.js", "React", "TypeScript", "Zustand", "Tailwind CSS", "Vitest", "Playwright"],
+    skills: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Zustand",
+      "Tailwind CSS",
+      "Vitest",
+      "Playwright",
+    ],
     description: `E-commerce storefront for Southeast Asia's largest direct-to-consumer womenswear brand.
 - Migrated the storefront from Vue.js to Next.js for 3x faster loads and better SEO.
 - Cut checkout and cart latency by 70%, raising the transaction completion rate by 10%.`,
@@ -74,7 +90,15 @@ export const PROJECTS: Project[] = [
     period: { start: "04.2025" },
     link: "https://daleelaqar.com",
     experienceId: "freelance",
-    skills: ["Angular 22", "Angular Signals", "SSR", "SEO", "Core Web Vitals", "TypeScript", "Team Leadership"],
+    skills: [
+      "Angular 22",
+      "Angular Signals",
+      "SSR",
+      "SEO",
+      "Core Web Vitals",
+      "TypeScript",
+      "Team Leadership",
+    ],
     description: `Real estate platform for Jordan. I'm the Lead Senior Frontend Engineer on its internal B2B partners portal.
 - Upgraded the app from Angular 17 to 22 and moved components to signals, while the team adopts modern Angular practices step by step.
 - Fixed SSR and SEO, more than doubling performance and Core Web Vitals scores.`,
@@ -86,7 +110,14 @@ export const PROJECTS: Project[] = [
     period: { start: "2019", end: "2021" },
     link: "https://finlex.io/en/",
     experienceId: "contrive-solutions",
-    skills: ["Angular", "Module Federation", "Microfrontends", "NgRx", "SCSS", "Jest"],
+    skills: [
+      "Angular",
+      "Module Federation",
+      "Microfrontends",
+      "NgRx",
+      "SCSS",
+      "Jest",
+    ],
     description: `Digital platform for financial lines insurance (D&O, cyber) where brokers, companies and insurers compare the market, take out policies and manage contracts.
 - Built interconnected Angular microfrontends with module federation for department-level applications.
 - Created shared component libraries that removed duplicated UI code and made the apps easier to maintain.`,
@@ -104,7 +135,10 @@ export const PROJECTS: Project[] = [
     description: `Rights management and administration platform running on web2 and web3 infrastructure.
 - Built a shared Angular UI component library used across 7 Arena products, giving them one consistent design and a single place to ship updates.`,
     image: "/media/soundblock.png",
-    logo: { light: "/images/companies/arena-light.png", dark: "/images/companies/arena-dark.png" },
+    logo: {
+      light: "/images/companies/arena-light.png",
+      dark: "/images/companies/arena-dark.png",
+    },
     icon: StackIcon,
   },
   {
@@ -149,7 +183,15 @@ export const PROJECTS: Project[] = [
     period: { start: "2019", end: "2021" },
     link: "https://esportsconstruct.com",
     experienceId: "contrive-solutions",
-    skills: ["Angular", "TypeScript", "NgRx", "Lumen", "ElasticSearch", "Redis", "RabbitMQ"],
+    skills: [
+      "Angular",
+      "TypeScript",
+      "NgRx",
+      "Lumen",
+      "ElasticSearch",
+      "Redis",
+      "RabbitMQ",
+    ],
     description: `Admin and staff panel for an esports technology company: a data platform for managing tournament data across esports titles, which then fed the company's other platforms.
 - Managed tournament formats (knockout, double elimination), live scores and team management for different games.
 - Real-time API integrations, backed by a Lumen API with ElasticSearch search, Redis caching and RabbitMQ queues.`,
@@ -157,10 +199,10 @@ export const PROJECTS: Project[] = [
     logo: "/images/companies/esports-construct.png",
     icon: GameControllerIcon,
   },
-]
+];
 
 /** Home page order: featured first (max 4 visible), then the rest. */
 export const PROJECTS_HOME = [
-  ...PROJECTS.filter((p) => p.isFeatured),
-  ...PROJECTS.filter((p) => !p.isFeatured),
-]
+  ...PROJECTS.filter((p) => p.isFeatured === true),
+  ...PROJECTS.filter((p) => p.isFeatured !== true),
+];

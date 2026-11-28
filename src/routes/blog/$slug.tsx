@@ -2,7 +2,7 @@ import { MDXContent } from "@content-collections/mdx/react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { mdxComponents } from "@/components/blog/mdx-components";
+import { mdxComponents } from "@/components/blog/mdx-map";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -67,7 +67,7 @@ const PostPage = () => {
           <p className="text-lead text-muted-foreground">{post.description}</p>
         </header>
 
-        {cover ? (
+        {cover !== undefined && cover !== "" ? (
           <img
             alt={post.coverAlt ?? ""}
             className="bg-muted mt-10 aspect-[1200/630] w-full rounded-xl border object-cover"
@@ -144,8 +144,13 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) {
       return {};
     }
+
     const head = seo({
-      article: { modifiedTime: post.updated, publishedTime: post.date, tags: post.tags },
+      article: {
+        modifiedTime: post.updated,
+        publishedTime: post.date,
+        tags: post.tags,
+      },
       description: post.description,
       image: post.image,
       imageAlt: post.coverAlt ?? post.title,
@@ -155,9 +160,13 @@ export const Route = createFileRoute("/blog/$slug")({
       title: post.title,
       type: "article",
     });
+
     return {
       ...head,
-      scripts: post.jsonLd.map((children) => ({ children, type: "application/ld+json" })),
+      scripts: post.jsonLd.map((children) => ({
+        children,
+        type: "application/ld+json",
+      })),
     };
   },
   component: PostPage,

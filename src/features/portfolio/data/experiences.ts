@@ -1,6 +1,6 @@
-import { CodeIcon, LaptopIcon } from "@phosphor-icons/react"
+import { CodeIcon, LaptopIcon } from "@phosphor-icons/react";
 
-import type { Experience } from "@/features/portfolio/types/experiences"
+import type { Experience } from "@/features/portfolio/types/experiences";
 
 /**
  * Newest first. Source: Usama's CVs (Nov 2026), which take precedence over
@@ -141,4 +141,4 @@ export const EXPERIENCES: Experience[] = [
       },
     ],
   },
-]
+];

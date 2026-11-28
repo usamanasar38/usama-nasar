@@ -2,26 +2,23 @@ import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
 import GithubSlugger from "github-slugger";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypePrettyCode from "rehype-pretty-code";
+import { rehypePrettyCode } from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { z } from "zod";
 
-/** Words per minute for `readingTime` (docs/design/05-content.md). */
 const WORDS_PER_MINUTE = 230;
 
-const HEADING = /^(#{2,3})\s+(.+?)\s*#*\s*$/;
-const FENCE = /^(```|~~~)/;
+const HEADING = /^(?<hashes>#{2,3})\s+(?<text>.+?)\s*#*\s*$/u;
+const FENCE = /^(?:```|~~~)/u;
 
-/** Strips inline markdown so heading text matches what rehype-slug sees. */
 const plainText = (markdown: string) =>
   markdown
-    .replaceAll(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replaceAll(/[*_~`]/g, "")
-    .replaceAll(/<[^>]+>/g, "")
+    .replaceAll(/!?\[(?<label>[^\]]*)\]\([^)]*\)/gu, "$<label>")
+    .replaceAll(/[*_~`]/gu, "")
+    .replaceAll(/<[^>]+>/gu, "")
     .trim();
 
-/** h2/h3 headings with the same ids rehype-slug gives them, for the table of contents. */
 const extractHeadings = (markdown: string) => {
   const slugger = new GithubSlugger();
   const headings: { depth: 2 | 3; text: string; id: string }[] = [];
@@ -33,12 +30,14 @@ const extractHeadings = (markdown: string) => {
       continue;
     }
 
-    const match = inFence ? null : HEADING.exec(line);
+    const groups = inFence ? undefined : HEADING.exec(line)?.groups;
+    const hashes = groups?.hashes;
+    const raw = groups?.text;
 
-    if (match?.[1] && match[2]) {
-      const text = plainText(match[2]);
+    if (hashes !== undefined && raw !== undefined) {
+      const text = plainText(raw);
       headings.push({
-        depth: match[1].length === 2 ? 2 : 3,
+        depth: hashes.length === 2 ? 2 : 3,
         id: slugger.slug(text),
         text,
       });
@@ -64,7 +63,7 @@ const posts = defineCollection({
     updated: z.coerce.date().optional(),
   }),
   transform: async (doc, ctx) => {
-    if (doc.cover && !doc.coverAlt) {
+    if (doc.cover !== undefined && (doc.coverAlt ?? "") === "") {
       throw new Error(
         `${doc._meta.filePath}: "coverAlt" is required when "cover" is set.`
       );
@@ -88,7 +87,7 @@ const posts = defineCollection({
       ],
     });
 
-    const words = doc.content.trim().split(/\s+/).length;
+    const words = doc.content.trim().split(/\s+/u).length;
     const slug = doc._meta.path;
 
     return {

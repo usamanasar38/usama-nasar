@@ -1,10 +1,11 @@
-import { mergeProps } from "@base-ui/react/merge-props"
-import { useRender } from "@base-ui/react/use-render"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import { cva, type VariantProps } from "class-variance-authority";
+
+import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap h-7 rounded-full border border-transparent px-3 font-medium text-caption transition-colors [&>svg]:pointer-events-none [&>svg]:size-3.5",
+  "group/badge text-caption inline-flex h-7 w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full border border-transparent px-3 font-medium whitespace-nowrap transition-colors [&>svg]:pointer-events-none [&>svg]:size-3.5",
   {
     variants: {
       variant: {
@@ -20,18 +21,18 @@ const badgeVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         /** "available for work" only. */
         brand:
-          "bg-brand-subtle font-mono font-normal text-brand-subtle-foreground",
+          "bg-brand-subtle text-brand-subtle-foreground font-mono font-normal",
         /** Skill and post tags: lowercase mono on muted. */
-        tag: "bg-muted font-mono font-normal text-muted-foreground lowercase",
+        tag: "bg-muted text-muted-foreground font-mono font-normal lowercase",
         /** Stack chips: hairline pill with a 14px logo; as a link it fills on hover and scales on press. */
-        chip: "border-border font-normal text-foreground transition-press [a]:hover:bg-muted [a]:active:scale-97",
+        chip: "border-border text-foreground transition-press [a]:hover:bg-muted font-normal [a]:active:scale-97",
       },
     },
     defaultVariants: {
       variant: "default",
     },
   }
-)
+);
 
 function Badge({
   className,
@@ -52,7 +53,7 @@ function Badge({
       slot: "badge",
       variant,
     },
-  })
+  });
 }
 
-export { Badge, badgeVariants }
+export { Badge, badgeVariants };

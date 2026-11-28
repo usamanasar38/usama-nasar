@@ -1,18 +1,18 @@
-import type { ThemedSrc } from "./common"
+import type { ThemedSrc } from "./common";
 
-export type OpenSourceContribution = {
-  id: string
+export interface OpenSourceContribution {
+  id: string;
   /** Project name, e.g. "Continue.dev" */
-  project: string
+  project: string;
   /** What the project is, one line */
-  title: string
+  title: string;
   /** Repository URL */
-  repo: string
+  repo: string;
   /** Optional link to your PRs/commits, e.g. a GitHub search URL */
-  contributionsUrl?: string
+  contributionsUrl?: string;
   /** Display-only social proof, e.g. "25K+ stars" */
-  highlight?: string
-  description: string
-  image?: ThemedSrc
-  skills?: string[]
+  highlight?: string;
+  description: string;
+  image?: ThemedSrc;
+  skills?: string[];
 }
