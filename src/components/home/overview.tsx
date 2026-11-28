@@ -5,8 +5,9 @@ import type { ReactNode } from "react";
 import { IconSwap } from "@/components/site/icon-swap";
 import { ICONS } from "@/components/site/icons";
 import type { IconName } from "@/components/site/icons";
+import { ProtectedLink } from "@/components/site/protected";
 import { SectionHeading } from "@/components/site/section-heading";
-import { site } from "@/content/site";
+import { readEmail } from "@/content/site";
 import { USER } from "@/features/portfolio/data/user";
 import { decodeB64 } from "@/features/portfolio/lib/format";
 import { useCopy } from "@/hooks/use-copy";
@@ -17,7 +18,6 @@ const PK_MOBILE = /^\+92(?<operator>\d{3})(?<first>\d{3})(?<rest>\d{4})$/u;
 const TICK_MS = 1000;
 
 const EXPERIENCE_YEARS = EXPERIENCE_PATTERN.exec(USER.about)?.groups?.years;
-const PHONE = decodeB64(USER.phoneNumberB64);
 
 const formatPhone = (e164: string) => {
   const parts = PK_MOBILE.exec(e164)?.groups;
@@ -26,6 +26,10 @@ const formatPhone = (e164: string) => {
     ? e164
     : `+92 ${parts.operator} ${parts.first} ${parts.rest}`;
 };
+
+const readPhone = () => decodeB64(USER.phoneNumberB64);
+
+const PHONE_TEXT_B64 = btoa(formatPhone(decodeB64(USER.phoneNumberB64)));
 
 const TIME_FORMAT = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
@@ -68,7 +72,7 @@ const LocalTime = () => {
   );
 };
 
-const CopyButton = ({ value, what }: { value: string; what: string }) => {
+const CopyButton = ({ read, what }: { read: () => string; what: string }) => {
   const { hoverProps } = useSounds();
   const { copied, copy } = useCopy();
 
@@ -78,7 +82,7 @@ const CopyButton = ({ value, what }: { value: string; what: string }) => {
         aria-label={`Copy ${what}`}
         className="text-muted-foreground hover:bg-muted hover:text-foreground transition-press relative -my-1 grid size-7 shrink-0 place-items-center rounded-full after:absolute after:-inset-2 active:scale-97"
         onClick={() => {
-          copy(value).catch(() => false);
+          copy(read()).catch(() => false);
         }}
         type="button"
         {...hoverProps}
@@ -121,23 +125,24 @@ const FACTS: Fact[] = [
   { icon: "location", label: "based in", value: USER.address },
   { icon: "time", label: "local time", value: <LocalTime /> },
   {
-    action: <CopyButton value={site.email} what="email address" />,
+    action: <CopyButton read={readEmail} what="email address" />,
     icon: "email",
     label: "email",
     value: (
-      <a className={LINK} href={`mailto:${site.email}`}>
-        {site.email}
-      </a>
+      <ProtectedLink className={LINK} scheme="mailto" value={USER.emailB64} />
     ),
   },
   {
     icon: "phone",
-    action: <CopyButton value={PHONE} what="phone number" />,
+    action: <CopyButton read={readPhone} what="phone number" />,
     label: "phone",
     value: (
-      <a className={LINK} href={`tel:${PHONE}`}>
-        {formatPhone(PHONE)}
-      </a>
+      <ProtectedLink
+        className={LINK}
+        scheme="tel"
+        text={PHONE_TEXT_B64}
+        value={USER.phoneNumberB64}
+      />
     ),
   },
 ];

@@ -4,11 +4,14 @@ import {
   SpeakerSlashIcon,
 } from "@phosphor-icons/react";
 import { useState } from "react";
+import type { ComponentProps } from "react";
 
 import { EXTERNAL } from "@/components/site/external";
 import { NewTabNote } from "@/components/site/external-note";
 import { IconSwap } from "@/components/site/icon-swap";
+import { ProtectedLink, ProtectedText } from "@/components/site/protected";
 import { contactLinks } from "@/content/site";
+import type { ContactLink } from "@/content/site";
 import { useSounds } from "@/lib/sound";
 
 const SoundPill = () => {
@@ -37,6 +40,71 @@ const SoundPill = () => {
   );
 };
 
+const HINT =
+  "text-caption text-muted-foreground ml-auto hidden font-mono md:block";
+
+const ContactRow = ({
+  link,
+  index,
+  ...handlers
+}: {
+  link: ContactLink;
+  index: number;
+} & Pick<ComponentProps<"a">, "onClick" | "onFocus" | "onPointerEnter">) => {
+  const isEmail = link.kind === "email";
+
+  const content = (
+    <>
+      <span
+        aria-hidden
+        className="text-caption text-muted-foreground w-6 shrink-0 font-mono"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <span className="text-say decoration-foreground/0 group-hover:decoration-foreground/40 transition-decoration underline-offset-6 duration-150 group-hover:underline group-focus-visible:underline">
+        {link.label}
+      </span>
+      {isEmail ? (
+        <ProtectedText className={HINT} value={link.emailB64} />
+      ) : (
+        <span className={HINT}>{link.hint}</span>
+      )}
+      <ArrowUpRightIcon
+        aria-hidden
+        className="text-muted-foreground ease-out-quint group-hover:text-foreground ml-auto size-[22px] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none md:ml-0"
+      />
+      {!isEmail && link.external ? <NewTabNote /> : null}
+    </>
+  );
+
+  const className =
+    "group -mx-3 flex items-center gap-4 rounded-xl px-3 py-3 md:gap-6";
+
+  if (isEmail) {
+    return (
+      <ProtectedLink
+        className={className}
+        scheme="mailto"
+        value={link.emailB64}
+        {...handlers}
+      >
+        {content}
+      </ProtectedLink>
+    );
+  }
+
+  return (
+    <a
+      className={className}
+      href={link.href}
+      {...handlers}
+      {...(link.external ? EXTERNAL : {})}
+    >
+      {content}
+    </a>
+  );
+};
+
 export const Contact = () => {
   const { note, play } = useSounds();
 
@@ -56,10 +124,10 @@ export const Contact = () => {
       </div>
       <ul className="flex flex-col">
         {contactLinks.map((link, index) => (
-          <li key={link.href}>
-            <a
-              className="group -mx-3 flex items-center gap-4 rounded-xl px-3 py-3 md:gap-6"
-              href={link.href}
+          <li key={link.label}>
+            <ContactRow
+              index={index}
+              link={link}
               onClick={() => {
                 play("click");
               }}
@@ -71,26 +139,7 @@ export const Contact = () => {
                   note(index);
                 }
               }}
-              {...(link.external ? EXTERNAL : {})}
-            >
-              <span
-                aria-hidden
-                className="text-caption text-muted-foreground w-6 shrink-0 font-mono"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="text-say decoration-foreground/0 group-hover:decoration-foreground/40 transition-decoration underline-offset-6 duration-150 group-hover:underline group-focus-visible:underline">
-                {link.label}
-              </span>
-              <span className="text-caption text-muted-foreground ml-auto hidden font-mono md:block">
-                {link.hint}
-              </span>
-              <ArrowUpRightIcon
-                aria-hidden
-                className="text-muted-foreground ease-out-quint group-hover:text-foreground ml-auto size-[22px] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none md:ml-0"
-              />
-              {link.external ? <NewTabNote /> : null}
-            </a>
+            />
           </li>
         ))}
       </ul>

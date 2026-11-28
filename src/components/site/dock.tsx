@@ -26,7 +26,7 @@ import { EXTERNAL } from "@/components/site/external";
 import { NewTabNote } from "@/components/site/external-note";
 import { IconSwap } from "@/components/site/icon-swap";
 import { Kbd } from "@/components/ui/kbd";
-import { site } from "@/content/site";
+import { readEmail, site } from "@/content/site";
 import { useSounds } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
@@ -115,9 +115,9 @@ const CopyEmailButton = () => {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(site.email);
+      await navigator.clipboard.writeText(readEmail());
     } catch {
-      window.location.href = `mailto:${site.email}`;
+      window.location.href = `mailto:${readEmail()}`;
 
       return;
     }

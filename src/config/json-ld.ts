@@ -14,7 +14,6 @@ import { EXPERIENCES } from "@/features/portfolio/data/experiences";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
 import { TECH_STACK } from "@/features/portfolio/data/tech-stack";
 import { USER } from "@/features/portfolio/data/user";
-import { decodeB64 } from "@/features/portfolio/lib/format";
 import { hasPublicFile } from "@/lib/public-asset";
 
 /**
@@ -52,7 +51,6 @@ export const personJsonLd: Person = {
   jobTitle: USER.jobTitle,
   image: PERSON_IMAGE,
   url: SITE_INFO.url,
-  email: `mailto:${decodeB64(USER.emailB64)}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Islamabad",

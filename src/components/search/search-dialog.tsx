@@ -25,7 +25,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
-import { site } from "@/content/site";
+import { readEmail, site } from "@/content/site";
 import { formatPostDate } from "@/lib/dates";
 import { getPosts } from "@/lib/posts";
 import type { PostSummary } from "@/lib/posts";
@@ -86,10 +86,10 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(site.email);
+      await navigator.clipboard.writeText(readEmail());
       play("success");
     } catch {
-      window.location.assign(`mailto:${site.email}`);
+      window.location.assign(`mailto:${readEmail()}`);
     }
   };
 
@@ -217,7 +217,7 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
             >
               <EnvelopeSimpleIcon aria-hidden />
               Copy email
-              <CommandShortcut>{site.email}</CommandShortcut>
+              <CommandShortcut>{readEmail()}</CommandShortcut>
             </CommandItem>
             {site.calendar ? (
               <CommandItem

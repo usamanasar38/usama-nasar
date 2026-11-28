@@ -7,7 +7,7 @@ import { PROJECTS } from "@/features/portfolio/data/projects";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
 import { TECH_STACK } from "@/features/portfolio/data/tech-stack";
 import { USER } from "@/features/portfolio/data/user";
-import { decodeB64, formatPeriod } from "@/features/portfolio/lib/format";
+import { formatPeriod } from "@/features/portfolio/lib/format";
 
 /**
  * A blog post as the llms.txt routes need it. The markdown versions of each portfolio
@@ -66,7 +66,7 @@ const atAGlance = () => {
     ...(role === undefined ? [] : [`Currently: ${role}`]),
     `Open to work: ${USER.availableForWork ? "yes, senior frontend roles and contracts" : "no"}`,
     `Core stack: TypeScript, ${coreStack()}`,
-    `Email: ${decodeB64(USER.emailB64)}`,
+    `Contact card (email, phone): ${absoluteUrl("/vcard")}`,
     `Website: ${SITE_INFO.url}`,
   ];
 
@@ -91,7 +91,7 @@ ${USER.about.trim()}
 ## Links
 
 - Website: ${SITE_INFO.url}
-- Email: ${decodeB64(USER.emailB64)}
+- Contact card (email, phone): ${absoluteUrl("/vcard")}
 ${SOCIAL_LINKS.map((s) => `- ${s.title}: ${s.href}`).join("\n")}
 - Résumé: ${USER.resume.default}
 

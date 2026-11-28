@@ -14,32 +14,35 @@ export const visible = <T extends { draft?: boolean }>(items: T[]) =>
 export const site = {
   /** Booking link; undefined while CAL_URL is still a placeholder (hides "Book a call"). */
   calendar: isPlaceholder(CAL_URL) ? undefined : CAL_URL,
-  /** Decoded for mailto links and copy-to-clipboard. */
-  email: decodeB64(USER.emailB64),
   name: USER.displayName,
   resume: USER.resume.default,
   url: SITE_INFO.url,
 } as const;
 
-export interface ContactLink {
-  label: string;
-  href: string;
-  hint: string;
-  external: boolean;
-}
+/**
+ * Decodes the email for clipboard and mailto actions on interaction. Never render it
+ * during SSR; use `ProtectedLink` / `ProtectedText` so the address stays out of the HTML.
+ */
+export const readEmail = () => decodeB64(USER.emailB64);
+
+export type ContactLink =
+  | { kind: "email"; label: string; emailB64: string }
+  | {
+      kind: "link";
+      label: string;
+      href: string;
+      hint: string;
+      external: boolean;
+    };
 
 export const contactLinks: ContactLink[] = [
-  {
-    external: false,
-    hint: site.email,
-    href: `mailto:${site.email}`,
-    label: "Email me",
-  },
+  { emailB64: USER.emailB64, kind: "email", label: "Email me" },
   ...(site.calendar
     ? [
         {
           external: true,
           hint: "cal.com",
+          kind: "link" as const,
           href: site.calendar,
           label: "Book a 20-min call",
         },
@@ -49,6 +52,7 @@ export const contactLinks: ContactLink[] = [
     external: true,
     hint: link.handle,
     href: link.href,
+    kind: "link" as const,
     label: link.title,
   })),
 ];
