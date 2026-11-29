@@ -1,9 +1,16 @@
-import { absoluteUrl, SITE_INFO } from "@/config/site"
-import { USER } from "@/features/portfolio/data/user"
+import { absoluteUrl, SITE_INFO } from "@/config/site";
+import { USER } from "@/features/portfolio/data/user";
+
+const escapeXml = (s: string) =>
+  s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 
 /** robots.txt: allow all, list the sitemap, and keep AI-crawler opt-outs one edit away. */
-export function robotsTxt() {
-  return `User-agent: *
+export const robotsTxt = () => `User-agent: *
 Allow: /
 
 # AI crawlers are allowed by default. To opt out of training crawlers,
@@ -20,48 +27,56 @@ Allow: /
 # Disallow: /
 
 Sitemap: ${absoluteUrl("/sitemap.xml")}
-`
+`;
+
+export interface SitemapEntry {
+  path: string;
+  lastmod?: string;
+  priority?: number;
 }
 
-export type SitemapEntry = { path: string; lastmod?: string; priority?: number }
-
-export function sitemapXml(entries: SitemapEntry[]) {
+/** sitemap.xml for the given pages. */
+export const sitemapXml = (entries: SitemapEntry[]) => {
   const urls = entries
     .map(
       (e) =>
-        `  <url><loc>${escapeXml(absoluteUrl(e.path))}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}${e.priority !== undefined ? `<priority>${e.priority.toFixed(1)}</priority>` : ""}</url>`,
+        `  <url><loc>${escapeXml(absoluteUrl(e.path))}</loc>${e.lastmod === undefined || e.lastmod === "" ? "" : `<lastmod>${e.lastmod}</lastmod>`}${e.priority === undefined ? "" : `<priority>${e.priority.toFixed(1)}</priority>`}</url>`
     )
-    .join("\n")
+    .join("\n");
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>
-`
-}
+`;
+};
 
-export type RssItem = {
-  slug: string
-  title: string
-  description: string
-  date: string
+export interface RssItem {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
   /** Rendered HTML of the full post */
-  html?: string
-  tags?: string[]
+  html?: string;
+  tags?: string[];
 }
 
-export function rssXml(items: RssItem[]) {
-  const feedUrl = absoluteUrl("/rss.xml")
+/** RSS 2.0 feed of the writing posts, with full post HTML when available. */
+export const rssXml = (items: RssItem[]) => {
+  const feedUrl = absoluteUrl("/rss.xml");
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>${escapeXml(`${SITE_INFO.name} — Blog`)}</title>
-  <link>${absoluteUrl("/blog")}</link>
+  <title>${escapeXml(`${SITE_INFO.name} — Writing`)}</title>
+  <link>${absoluteUrl("/writing")}</link>
   <description>${escapeXml(USER.bio)}</description>
   <language>en</language>
   <atom:link href="${feedUrl}" rel="self" type="application/rss+xml"/>
 ${items
   .map((i) => {
-    const url = absoluteUrl(`/blog/${i.slug}`)
+    const url = absoluteUrl(`/writing/${i.slug}`);
+
     return `  <item>
     <title>${escapeXml(i.title)}</title>
     <link>${url}</link>
@@ -69,15 +84,11 @@ ${items
     <pubDate>${new Date(i.date).toUTCString()}</pubDate>
     <description>${escapeXml(i.description)}</description>
 ${(i.tags ?? []).map((t) => `    <category>${escapeXml(t)}</category>`).join("\n")}
-${i.html ? `    <content:encoded><![CDATA[${i.html.replace(/]]>/g, "]]]]><![CDATA[>")}]]></content:encoded>` : ""}
-  </item>`
+${i.html === undefined || i.html === "" ? "" : `    <content:encoded><![CDATA[${i.html.replaceAll("]]>", "]]]]><![CDATA[>")}]]></content:encoded>`}
+  </item>`;
   })
   .join("\n")}
 </channel>
 </rss>
-`
-}
-
-function escapeXml(s: string) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")
-}
+`;
+};

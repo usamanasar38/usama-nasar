@@ -2,8 +2,6 @@ import { MDXContent } from "@content-collections/mdx/react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { mdxComponents } from "@/components/blog/mdx-components";
-import { TableOfContents } from "@/components/blog/table-of-contents";
 import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
@@ -13,6 +11,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { mdxComponents } from "@/components/writing/mdx-map";
+import { TableOfContents } from "@/components/writing/table-of-contents";
 import { coverUrl } from "@/lib/covers";
 import { formatPostDate } from "@/lib/dates";
 import { getPost } from "@/lib/posts";
@@ -30,7 +30,9 @@ const PostPage = () => {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink render={<Link to="/blog" />}>blog</BreadcrumbLink>
+              <BreadcrumbLink render={<Link to="/writing" />}>
+                writing
+              </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -54,7 +56,7 @@ const PostPage = () => {
               {post.tags.map((tag) => (
                 <li key={tag}>
                   <Badge
-                    render={<Link search={{ tag }} to="/blog" />}
+                    render={<Link search={{ tag }} to="/writing" />}
                     variant="tag"
                   >
                     {tag}
@@ -67,7 +69,7 @@ const PostPage = () => {
           <p className="text-lead text-muted-foreground">{post.description}</p>
         </header>
 
-        {cover ? (
+        {cover !== undefined && cover !== "" ? (
           <img
             alt={post.coverAlt ?? ""}
             className="bg-muted mt-10 aspect-[1200/630] w-full rounded-xl border object-cover"
@@ -93,7 +95,7 @@ const PostPage = () => {
                 className="group hover:border-muted-foreground flex flex-col gap-1.5 rounded-xl border p-4 transition-colors"
                 params={{ slug: post.previous.slug }}
                 rel="prev"
-                to="/blog/$slug"
+                to="/writing/$slug"
                 {...hoverProps}
               >
                 <span className="text-caption text-muted-foreground inline-flex items-center gap-1 font-mono">
@@ -109,7 +111,7 @@ const PostPage = () => {
                 className="group hover:border-muted-foreground flex flex-col items-end gap-1.5 rounded-xl border p-4 text-right transition-colors"
                 params={{ slug: post.next.slug }}
                 rel="next"
-                to="/blog/$slug"
+                to="/writing/$slug"
                 {...hoverProps}
               >
                 <span className="text-caption text-muted-foreground inline-flex items-center gap-1 font-mono">
@@ -124,7 +126,7 @@ const PostPage = () => {
         <p className="text-caption text-muted-foreground mt-10 font-mono">
           <a
             className="text-brand underline-offset-4 hover:underline"
-            href={`/blog/${post.slug}.md`}
+            href={`/writing/${post.slug}.md`}
           >
             View as markdown
           </a>
@@ -138,26 +140,35 @@ const PostPage = () => {
   );
 };
 
-export const Route = createFileRoute("/blog/$slug")({
+export const Route = createFileRoute("/writing/$slug")({
   loader: async ({ params }) => await getPost({ data: { slug: params.slug } }),
   head: ({ loaderData: post }) => {
     if (!post) {
       return {};
     }
+
     const head = seo({
-      article: { modifiedTime: post.updated, publishedTime: post.date, tags: post.tags },
+      article: {
+        modifiedTime: post.updated,
+        publishedTime: post.date,
+        tags: post.tags,
+      },
       description: post.description,
       image: post.image,
       imageAlt: post.coverAlt ?? post.title,
-      markdownPath: `/blog/${post.slug}.md`,
+      markdownPath: `/writing/${post.slug}.md`,
       noindex: post.draft,
-      path: `/blog/${post.slug}`,
+      path: `/writing/${post.slug}`,
       title: post.title,
       type: "article",
     });
+
     return {
       ...head,
-      scripts: post.jsonLd.map((children) => ({ children, type: "application/ld+json" })),
+      scripts: post.jsonLd.map((children) => ({
+        children,
+        type: "application/ld+json",
+      })),
     };
   },
   component: PostPage,

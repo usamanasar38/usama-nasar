@@ -1,6 +1,7 @@
 import {
   ArrowUpRightIcon,
   CalendarDotsIcon,
+  DesktopIcon,
   EnvelopeSimpleIcon,
   FolderSimpleIcon,
   HouseIcon,
@@ -14,7 +15,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { ICONS } from "@/components/site/icons";
-import type { IconName } from "@/components/site/icons";
 import {
   Command,
   CommandDialog,
@@ -26,21 +26,34 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
-import { site } from "@/content/site";
+import { readEmail, site } from "@/content/site";
 import { formatPostDate } from "@/lib/dates";
 import { getPosts } from "@/lib/posts";
 import type { PostSummary } from "@/lib/posts";
-import { SEARCH_LINKS, SEARCH_PAGES, SEARCH_PROJECTS } from "@/lib/search-index";
+import {
+  SEARCH_LINKS,
+  SEARCH_PAGES,
+  SEARCH_PROJECTS,
+} from "@/lib/search-index";
 import { useSounds } from "@/lib/sound";
 import { useTheme } from "@/lib/theme";
 
-const PAGE_ICONS = { Blog: NotebookIcon, Projects: FolderSimpleIcon } as const;
+const PAGE_ICONS = new Map([
+  ["Writing", NotebookIcon],
+  ["Projects", FolderSimpleIcon],
+  ["Uses", DesktopIcon],
+]);
 
 const openExternal = (href: string) => {
   window.open(href, "_blank", "noopener,noreferrer");
 };
 
-type SearchDialogProps = { open: boolean; onOpenChange: (open: boolean) => void };
+const ignore = () => false;
+
+interface SearchDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
 
 const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
   const navigate = useNavigate();
@@ -50,20 +63,20 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
   const [posts, setPosts] = useState<PostSummary[]>([]);
 
   useEffect(() => {
-    if (!open) {
-      return;
-    }
     let cancelled = false;
-    getPosts()
-      .then((result) => {
-        if (!cancelled) {
-          setPosts(result);
-        }
-        return result;
-      })
-      .catch(() => {
-        // Posts are optional in the palette; pages and actions still work.
-      });
+
+    const loadPosts = async () => {
+      const result = await getPosts();
+
+      if (!cancelled) {
+        setPosts(result);
+      }
+    };
+
+    if (open) {
+      loadPosts().catch(ignore);
+    }
+
     return () => {
       cancelled = true;
     };
@@ -73,21 +86,37 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
     play(toggleTheme() === "light" ? "on" : "off");
   };
 
-  useEffect(() => {
-    if (!open) {
-      return;
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(readEmail());
+      play("success");
+    } catch {
+      window.location.assign(`mailto:${readEmail()}`);
     }
+  };
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "d" && (event.metaKey || event.ctrlKey)) {
+      const shortcut =
+        event.key.toLowerCase() === "d" && (event.metaKey || event.ctrlKey);
+
+      if (open && shortcut) {
         event.preventDefault();
         switchTheme();
       }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+    };
   });
 
-  const close = () => onOpenChange(false);
+  const close = () => {
+    onOpenChange(false);
+  };
+
   const run = (action: () => void) => () => {
     close();
     action();
@@ -100,6 +129,7 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
         if (!next) {
           setQuery("");
         }
+
         onOpenChange(next);
       }}
       open={open}
@@ -118,13 +148,14 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
 
           <CommandGroup heading="pages">
             {SEARCH_PAGES.map((page) => {
-              const Icon = PAGE_ICONS[page.title as keyof typeof PAGE_ICONS] ?? HouseIcon;
+              const Icon = PAGE_ICONS.get(page.title) ?? HouseIcon;
+
               return (
                 <CommandItem
                   key={page.title}
                   keywords={page.keywords}
                   onSelect={run(() => {
-                    navigate({ hash: page.hash, to: page.to }).catch(() => undefined);
+                    navigate({ hash: page.hash, to: page.to }).catch(ignore);
                   })}
                   value={`page ${page.title}`}
                 >
@@ -142,9 +173,10 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
                   key={post.slug}
                   keywords={post.tags}
                   onSelect={run(() => {
-                    navigate({ params: { slug: post.slug }, to: "/blog/$slug" }).catch(
-                      () => undefined
-                    );
+                    navigate({
+                      params: { slug: post.slug },
+                      to: "/writing/$slug",
+                    }).catch(ignore);
                   })}
                   value={`post ${post.title}`}
                 >
@@ -162,10 +194,10 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
                 key={project.id}
                 keywords={project.keywords}
                 onSelect={run(() => {
-                  if (project.href) {
-                    openExternal(project.href);
+                  if (project.href === undefined) {
+                    navigate({ hash: "projects", to: "/" }).catch(ignore);
                   } else {
-                    navigate({ hash: "projects", to: "/" }).catch(() => undefined);
+                    openExternal(project.href);
                   }
                 })}
                 value={`project ${project.title}`}
@@ -181,18 +213,13 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
             <CommandItem
               keywords={["mail", "contact"]}
               onSelect={run(() => {
-                navigator.clipboard
-                  .writeText(site.email)
-                  .then(() => play("success"))
-                  .catch(() => {
-                    window.location.href = `mailto:${site.email}`;
-                  });
+                copyEmail().catch(ignore);
               })}
               value="action Copy email"
             >
               <EnvelopeSimpleIcon aria-hidden />
               Copy email
-              <CommandShortcut>{site.email}</CommandShortcut>
+              <CommandShortcut>{readEmail()}</CommandShortcut>
             </CommandItem>
             {site.calendar ? (
               <CommandItem
@@ -213,7 +240,11 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
               onSelect={switchTheme}
               value="action Switch theme"
             >
-              {theme === "dark" ? <SunIcon aria-hidden /> : <MoonIcon aria-hidden />}
+              {theme === "dark" ? (
+                <SunIcon aria-hidden />
+              ) : (
+                <MoonIcon aria-hidden />
+              )}
               Switch to {theme === "dark" ? "light" : "dark"} theme
               <CommandShortcut>⌘D</CommandShortcut>
             </CommandItem>
@@ -222,25 +253,34 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
               onSelect={toggleSound}
               value="action Toggle sound"
             >
-              {enabled ? <SpeakerSlashIcon aria-hidden /> : <SpeakerHighIcon aria-hidden />}
+              {enabled ? (
+                <SpeakerSlashIcon aria-hidden />
+              ) : (
+                <SpeakerHighIcon aria-hidden />
+              )}
               Turn sound {enabled ? "off" : "on"}
             </CommandItem>
           </CommandGroup>
 
           <CommandGroup heading="links">
             {SEARCH_LINKS.map((link) => {
-              const Icon = ICONS[link.icon as IconName] ?? ArrowUpRightIcon;
+              const Icon = ICONS[link.icon];
+
               return (
                 <CommandItem
                   key={link.href}
-                  onSelect={run(() => openExternal(link.href))}
+                  onSelect={run(() => {
+                    openExternal(link.href);
+                  })}
                   value={`link ${link.title}`}
                 >
                   <Icon aria-hidden />
                   {link.title}
-                  <CommandShortcut className="flex items-center gap-1">
-                    {link.hint}
-                    <ArrowUpRightIcon aria-hidden className="size-3.5" />
+                  <CommandShortcut>
+                    <span className="flex items-center gap-1">
+                      {link.hint}
+                      <ArrowUpRightIcon aria-hidden className="size-3.5" />
+                    </span>
                   </CommandShortcut>
                 </CommandItem>
               );
@@ -249,7 +289,7 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
         </CommandList>
         <div
           aria-hidden
-          className="flex items-center gap-3 border-t px-4 py-2.5 font-mono text-micro text-muted-foreground"
+          className="text-micro text-muted-foreground flex items-center gap-3 border-t px-4 py-2.5 font-mono"
         >
           <span>↑↓ navigate</span>
           <span>·</span>

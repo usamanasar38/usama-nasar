@@ -13,7 +13,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 
-/** 404: wave mark 96px, one line, links home / blog and a search trigger. */
+/** 404: wave mark 96px, one line, links home / writing and a search trigger. */
 export const NotFound = () => {
   const { openSearch, prefetchProps } = useSearch();
 
@@ -38,8 +38,11 @@ export const NotFound = () => {
             <Link className={buttonVariants({ variant: "default" })} to="/">
               Home
             </Link>
-            <Link className={buttonVariants({ variant: "outline" })} to="/blog">
-              Blog
+            <Link
+              className={buttonVariants({ variant: "outline" })}
+              to="/writing"
+            >
+              Writing
             </Link>
             <Button onClick={openSearch} variant="outline" {...prefetchProps}>
               <MagnifyingGlassIcon aria-hidden />

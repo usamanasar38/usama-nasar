@@ -24,7 +24,9 @@ export const IconSwap = ({
       exit={{ opacity: 0, scale: 0.6 }}
       initial={{ opacity: 0, scale: 0.6 }}
       key={swapKey}
-      transition={animate ? { duration: 0.16, ease: EASE_OUT_QUINT } : { duration: 0 }}
+      transition={
+        animate ? { duration: 0.16, ease: EASE_OUT_QUINT } : { duration: 0 }
+      }
     >
       {children}
     </m.span>

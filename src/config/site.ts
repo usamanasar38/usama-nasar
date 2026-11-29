@@ -1,13 +1,15 @@
-import { SOCIAL } from "@/features/portfolio/data/social-links"
-import { USER } from "@/features/portfolio/data/user"
-import { resolveThemedSrc } from "@/features/portfolio/lib/themed-image"
+import { env } from "@/env";
+import { SOCIAL } from "@/features/portfolio/data/social-links";
+import { USER } from "@/features/portfolio/data/user";
+import { resolveThemedSrc } from "@/features/portfolio/lib/themed-image";
 
-/** Set VITE_APP_URL per environment (preview deploys); falls back to production. */
-const APP_URL = (import.meta.env?.VITE_APP_URL as string | undefined) ?? USER.website
+const APP_URL = env.VITE_APP_URL ?? USER.website;
+const TRAILING_SLASH = /\/$/u;
+const ABSOLUTE_URL = /^https?:\/\//u;
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: APP_URL.replace(/\/$/, ""),
+  url: APP_URL.replace(TRAILING_SLASH, ""),
   title: `${USER.displayName} – ${USER.jobTitle}`,
   titleTemplate: (page: string) => `${page} – ${USER.displayName}`,
   description: USER.bio,
@@ -15,38 +17,46 @@ export const SITE_INFO = {
   /** Light OG image is the default og:image; dark is available for future per-theme use */
   ogImage: resolveThemedSrc(USER.ogImage),
   locale: "en_US",
-}
+};
 
 /** Matches --background in app.css for each theme. */
 export const META_THEME_COLORS = {
   light: "#ffffff",
   dark: "#0a0a0a",
-} as const
+} as const;
 
-export type NavItem = { title: string; href: string }
+export interface NavItem {
+  title: string;
+  href: string;
+}
 
 export const MAIN_NAV: NavItem[] = [
   { title: "projects", href: "/#projects" },
-  { title: "blog", href: "/blog" },
-]
+  { title: "writing", href: "/writing" },
+];
 
 export const MOBILE_NAV: NavItem[] = [
   { title: "Home", href: "/" },
   { title: "Projects", href: "/#projects" },
-  { title: "Blog", href: "/blog" },
-]
+  { title: "Writing", href: "/writing" },
+];
 
-export const X_HANDLE = SOCIAL.x.handle
-export const GITHUB_USERNAME = SOCIAL.github.handle
-/** TODO(usama): set once the new portfolio repo exists */
-export const SOURCE_CODE_GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`
+export const X_HANDLE = SOCIAL.x.handle;
+export const GITHUB_USERNAME = SOCIAL.github.handle;
 
-export const CAL_URL = "https://cal.com/[handle]" // TODO(usama): booking link for the dock and contact
+/** Footer "source code" link. */
+export const SOURCE_CODE_GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 
-export const UTM_PARAMS = { utm_source: "usamanasar.dev" }
+/** Booking link for the dock and contact section; hidden while it holds a `[BRACKETS]` placeholder. */
+export const CAL_URL = "https://cal.com/[handle]";
 
-/** Absolute URL for a site path ("/blog" → "https://usamanasar.dev/blog"). */
-export function absoluteUrl(path = "/") {
-  if (/^https?:\/\//.test(path)) return path
-  return `${SITE_INFO.url}${path.startsWith("/") ? path : `/${path}`}`
-}
+export const UTM_PARAMS = { utm_source: "usamanasar.dev" };
+
+/** Absolute URL for a site path ("/writing" → "https://usamanasar.dev/writing"). */
+export const absoluteUrl = (path = "/") => {
+  if (ABSOLUTE_URL.test(path)) {
+    return path;
+  }
+
+  return `${SITE_INFO.url}${path.startsWith("/") ? path : `/${path}`}`;
+};

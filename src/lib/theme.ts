@@ -5,6 +5,7 @@ import { META_THEME_COLORS } from "@/config/site";
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
+
 /** Fired on `window` after the `.dark` class has changed. */
 export const THEME_CHANGE_EVENT = "un:theme-change";
 const META_SELECTOR = 'meta[name="theme-color"]';
@@ -22,13 +23,28 @@ const syncMetaColor = (theme: Theme) => {
     ?.setAttribute("content", META_THEME_COLORS[theme]);
 };
 
-const readTheme = (): Theme =>
-  document.documentElement.classList.contains("dark") ? "dark" : "light";
+const readTheme = () => {
+  const theme: Theme = document.documentElement.classList.contains("dark")
+    ? "dark"
+    : "light";
+
+  return theme;
+};
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let requestedTheme: Theme | undefined;
+
+const saveTheme = (theme: Theme) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 /** Applies the theme, saves it, and cross-fades with a view transition when allowed. */
 export const setTheme = (theme: Theme) => {
@@ -40,16 +56,9 @@ export const setTheme = (theme: Theme) => {
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
-  try {
-    localStorage.setItem(STORAGE_KEY, theme);
-  } catch {
-    // Storage can be blocked (private mode); the class still applies for this visit.
-  }
+  saveTheme(theme);
 
-  if (
-    typeof document.startViewTransition === "function" &&
-    !prefersReducedMotion()
-  ) {
+  if ("startViewTransition" in document && !prefersReducedMotion()) {
     document.startViewTransition(apply);
   } else {
     apply();
@@ -64,8 +73,9 @@ const subscribe = (onChange: () => void) => {
   };
 };
 
-/** The server can't know the theme; the client corrects it right after hydration. */
-const getServerSnapshot = (): Theme => "light";
+const SERVER_THEME: Theme = "light";
+
+const getServerSnapshot = () => SERVER_THEME;
 
 /** Switches to the other theme and returns it (reads the pending choice, so rapid clicks alternate). */
 export const toggleTheme = () => {
@@ -77,6 +87,7 @@ export const toggleTheme = () => {
   return next;
 };
 
+/** The current theme, and a toggle that switches it with a view transition. */
 export const useTheme = () => {
   const theme = useSyncExternalStore(subscribe, readTheme, getServerSnapshot);
 

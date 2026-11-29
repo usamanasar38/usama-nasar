@@ -14,13 +14,11 @@ import { useSounds } from "@/lib/sound";
 
 const loadDialog = async () =>
   await import("@/components/search/search-dialog");
+
 const SearchDialog = lazy(loadDialog);
 
-/** Warms the lazy dialog chunk (cmdk + index) on hover/focus of any search trigger. */
 const prefetch = () => {
-  loadDialog().catch(() => {
-    // A failed prefetch is retried when the dialog actually opens.
-  });
+  loadDialog().catch(() => false);
 };
 
 interface SearchContextValue {

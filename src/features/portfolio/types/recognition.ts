@@ -1,21 +1,21 @@
-import type { Certification } from "./certifications"
-import type { OpenSourceContribution } from "./open-source"
+import type { Certification } from "./certifications";
+import type { OpenSourceContribution } from "./open-source";
 
-export type CredentialRecognition = {
-  kind: "certificate"
-  key: string
+export interface CredentialRecognition {
+  kind: "certificate";
+  key: string;
   /** Raw source date: "YYYY-MM-DD", "YYYY-MM" or "YYYY" */
-  date: string
-  credential: Certification
+  date: string;
+  credential: Certification;
 }
 
-export type OpenSourceRecognition = {
-  kind: "open-source"
-  key: string
-  date?: string
-  contribution: OpenSourceContribution
+export interface OpenSourceRecognition {
+  kind: "open-source";
+  key: string;
+  date?: string;
+  contribution: OpenSourceContribution;
 }
 
-export type RecognitionEntry = CredentialRecognition | OpenSourceRecognition
+export type RecognitionEntry = CredentialRecognition | OpenSourceRecognition;
 
-export type RecognitionKind = RecognitionEntry["kind"]
+export type RecognitionKind = RecognitionEntry["kind"];

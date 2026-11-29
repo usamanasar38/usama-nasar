@@ -6,16 +6,15 @@ import type {
   ProfilePage,
   WebSite,
   WithContext,
-} from "schema-dts"
+} from "schema-dts";
 
-import { absoluteUrl, SITE_INFO } from "@/config/site"
-import { EDUCATION } from "@/features/portfolio/data/education"
-import { EXPERIENCES } from "@/features/portfolio/data/experiences"
-import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
-import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
-import { USER } from "@/features/portfolio/data/user"
-import { decodeB64 } from "@/features/portfolio/lib/format"
-import { hasPublicFile } from "@/lib/public-asset"
+import { absoluteUrl, SITE_INFO } from "@/config/site";
+import { EDUCATION } from "@/features/portfolio/data/education";
+import { EXPERIENCES } from "@/features/portfolio/data/experiences";
+import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
+import { TECH_STACK } from "@/features/portfolio/data/tech-stack";
+import { USER } from "@/features/portfolio/data/user";
+import { hasPublicFile } from "@/lib/public-asset";
 
 /**
  * Stable @id anchors so Google can merge JSON-LD nodes across separate
@@ -24,12 +23,22 @@ import { hasPublicFile } from "@/lib/public-asset"
 export const JSON_LD_ID = {
   website: `${SITE_INFO.url}/#website`,
   person: `${SITE_INFO.url}/#person`,
-} as const
+} as const;
 
-const current = EXPERIENCES.find((e) => e.isCurrentEmployer)
+const current = EXPERIENCES.find((e) => e.isCurrentEmployer === true);
 
-/** The avatar once it exists in public/, else the square brand mark (never a 404). */
-const PERSON_IMAGE = absoluteUrl(hasPublicFile(USER.avatar) ? USER.avatar : "/logo-512.png")
+const employer =
+  current === undefined || current.companyName === "Freelance"
+    ? undefined
+    : {
+        "@type": "Organization" as const,
+        name: current.companyName,
+        url: current.companyWebsite,
+      };
+
+const PERSON_IMAGE = absoluteUrl(
+  hasPublicFile(USER.avatar) ? USER.avatar : "/logo-512.png"
+);
 
 export const personJsonLd: Person = {
   "@type": "Person",
@@ -42,22 +51,31 @@ export const personJsonLd: Person = {
   jobTitle: USER.jobTitle,
   image: PERSON_IMAGE,
   url: SITE_INFO.url,
-  email: `mailto:${decodeB64(USER.emailB64)}`,
-  address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressRegion: "Islamabad Capital Territory", addressCountry: "PK" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Islamabad",
+    addressRegion: "Islamabad Capital Territory",
+    addressCountry: "PK",
+  },
   hasOccupation: {
     "@type": "Occupation",
     name: USER.jobTitle,
     occupationLocation: { "@type": "City", name: USER.address },
-    skills: TECH_STACK.filter((t) => t.isFeatured).map((t) => t.title).join(", "),
+    skills: TECH_STACK.flatMap((t) =>
+      t.isFeatured === true ? [t.title] : []
+    ).join(", "),
   },
-  ...(current?.companyName && current.companyName !== "Freelance"
-    ? { worksFor: { "@type": "Organization", name: current.companyName, url: current.companyWebsite } }
-    : {}),
-  alumniOf: EDUCATION.map((e) => ({ "@type": "CollegeOrUniversity" as const, name: e.school, url: e.schoolWebsite })),
+  worksFor: employer,
+  alumniOf: EDUCATION.map((e) => ({
+    "@type": "CollegeOrUniversity" as const,
+    name: e.school,
+    url: e.schoolWebsite,
+  })),
   knowsAbout: TECH_STACK.map((t) => t.title),
-  // Public profiles opt in via their `sameAs` flag.
-  sameAs: SOCIAL_LINKS.filter((link) => link.sameAs).map((link) => link.href),
-}
+  sameAs: SOCIAL_LINKS.flatMap((link) =>
+    link.sameAs === true ? [link.href] : []
+  ),
+};
 
 /** Rendered once in the root layout; pages reference the Person by @id. */
 export const websiteJsonLd: WithContext<WebSite> = {
@@ -69,51 +87,52 @@ export const websiteJsonLd: WithContext<WebSite> = {
   description: SITE_INFO.description,
   inLanguage: "en",
   publisher: personJsonLd,
-}
+};
 
 /** Home page. */
-export function profilePageJsonLd(): WithContext<ProfilePage> {
-  return {
+export const profilePageJsonLd = () =>
+  ({
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": absoluteUrl("/"),
     url: absoluteUrl("/"),
     dateCreated: new Date(USER.dateCreated).toISOString(),
-    dateModified: new Date().toISOString(), // build time when prerendered
+    dateModified: new Date().toISOString(),
     mainEntity: { "@id": JSON_LD_ID.person },
-  }
-}
+  }) satisfies WithContext<ProfilePage>;
 
-export type BlogPostingInput = {
-  slug: string
-  title: string
-  description: string
-  date: string
-  updated?: string
-  tags: string[]
+export interface BlogPostingInput {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  updated?: string;
+  tags: string[];
   /** Absolute or site-relative image URL (cover or generated OG) */
-  image: string
+  image: string;
 }
 
-export function blogJsonLd(posts: BlogPostingInput[]): WithContext<Blog> {
-  return {
+/** The /writing index, listing every post. */
+export const blogJsonLd = (posts: BlogPostingInput[]) =>
+  ({
     "@context": "https://schema.org",
     "@type": "Blog",
-    "@id": absoluteUrl("/blog"),
-    url: absoluteUrl("/blog"),
-    name: `${SITE_INFO.name} — Blog`,
+    "@id": absoluteUrl("/writing"),
+    url: absoluteUrl("/writing"),
+    name: `${SITE_INFO.name} — Writing`,
     author: { "@id": JSON_LD_ID.person },
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting" as const,
       headline: p.title,
-      url: absoluteUrl(`/blog/${p.slug}`),
+      url: absoluteUrl(`/writing/${p.slug}`),
       datePublished: p.date,
     })),
-  }
-}
+  }) satisfies WithContext<Blog>;
 
-export function blogPostingJsonLd(post: BlogPostingInput): WithContext<BlogPosting> {
-  const url = absoluteUrl(`/blog/${post.slug}`)
+/** One blog post. */
+export const blogPostingJsonLd = (post: BlogPostingInput) => {
+  const url = absoluteUrl(`/writing/${post.slug}`);
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -129,13 +148,17 @@ export function blogPostingJsonLd(post: BlogPostingInput): WithContext<BlogPosti
     author: { "@id": JSON_LD_ID.person },
     publisher: { "@id": JSON_LD_ID.person },
     inLanguage: "en",
-  }
+  } satisfies WithContext<BlogPosting>;
+};
+
+export interface BreadcrumbItem {
+  name: string;
+  href: string;
 }
 
-export type BreadcrumbItem = { name: string; href: string }
-
-export function breadcrumbListJsonLd(items: BreadcrumbItem[]): WithContext<BreadcrumbList> {
-  return {
+/** Breadcrumb trail for nested pages. */
+export const breadcrumbListJsonLd = (items: BreadcrumbItem[]) =>
+  ({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({
@@ -144,5 +167,4 @@ export function breadcrumbListJsonLd(items: BreadcrumbItem[]): WithContext<Bread
       name: item.name,
       item: absoluteUrl(item.href),
     })),
-  }
-}
+  }) satisfies WithContext<BreadcrumbList>;

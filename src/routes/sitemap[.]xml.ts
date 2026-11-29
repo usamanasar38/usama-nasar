@@ -10,16 +10,33 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: () => {
         const posts = publishedPosts().filter((post) => !post.draft);
         const latest = posts[0]?.updated ?? posts[0]?.date;
+
         const body = sitemapXml([
-          { lastmod: new Date().toISOString().slice(0, 10), path: "/", priority: 1 },
-          { lastmod: (latest ?? USER.dateCreated).slice(0, 10), path: "/blog", priority: 0.8 },
+          {
+            lastmod: new Date().toISOString().slice(0, 10),
+            path: "/",
+            priority: 1,
+          },
+          {
+            lastmod: (latest ?? USER.dateCreated).slice(0, 10),
+            path: "/writing",
+            priority: 0.8,
+          },
+          {
+            lastmod: new Date().toISOString().slice(0, 10),
+            path: "/uses",
+            priority: 0.5,
+          },
           ...posts.map((post) => ({
             lastmod: (post.updated ?? post.date).slice(0, 10),
-            path: `/blog/${post.slug}`,
+            path: `/writing/${post.slug}`,
             priority: 0.7,
           })),
         ]);
-        return new Response(body, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+
+        return new Response(body, {
+          headers: { "Content-Type": "application/xml; charset=utf-8" },
+        });
       },
     },
   },

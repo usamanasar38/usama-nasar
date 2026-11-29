@@ -9,22 +9,33 @@ import { useSounds } from "@/lib/sound";
  */
 export const BackToTop = () => {
   const { play, hoverProps } = useSounds();
+
   return (
     <button
       aria-label="Back to top"
-      className="un-reveal fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 grid size-12 place-items-center rounded-full border bg-dock text-foreground shadow-black/5 shadow-lg backdrop-blur-md transition-press active:scale-97 hover:bg-muted md:right-6 md:bottom-6 dark:shadow-black/40"
+      className="un-reveal bg-dock text-foreground transition-press hover:bg-muted fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 grid size-12 place-items-center rounded-full border shadow-lg shadow-black/5 backdrop-blur-md active:scale-97 md:right-6 md:bottom-6 dark:shadow-black/40"
       onClick={() => {
         play("rise");
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
         window.scrollTo({ behavior: reduce ? "instant" : "smooth", top: 0 });
-        document.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true });
+        document
+          .querySelector<HTMLElement>("#main")
+          ?.focus({ preventScroll: true });
       }}
       type="button"
       {...hoverProps}
     >
-      <svg aria-hidden className="absolute -inset-px -rotate-90" viewBox="0 0 48 48">
+      <svg
+        aria-hidden
+        className="absolute -inset-px -rotate-90"
+        viewBox="0 0 48 48"
+      >
         <circle
-          className="un-progress fill-none stroke-brand"
+          className="un-progress stroke-brand fill-none"
           cx="24"
           cy="24"
           pathLength={1}

@@ -7,8 +7,21 @@ export const cn = createCn({
       "font-size": [
         {
           text: [
-            "display", "h1", "h2", "section", "h3", "say", "lead", "body",
-            "prose", "detail", "small", "label", "caption", "micro", "code",
+            "display",
+            "h1",
+            "h2",
+            "section",
+            "h3",
+            "say",
+            "lead",
+            "body",
+            "prose",
+            "detail",
+            "small",
+            "label",
+            "caption",
+            "micro",
+            "code",
           ],
         },
       ],

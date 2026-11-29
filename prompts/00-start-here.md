@@ -1,7 +1,6 @@
 # 00 · Start here
 
-These prompts build Usama Nasar's portfolio step by step in an existing TanStack Start project
-(TanStack Start, TanStack Form, Zod, Tailwind 4, shadcn, Motion already set up).
+These prompts build Usama Nasar's portfolio step by step in an existing TanStack Start project (TanStack Start, TanStack Form, Zod, Tailwind 4, shadcn, Motion already set up).
 
 ## Before the first prompt (do this by hand)
 
@@ -12,8 +11,7 @@ These prompts build Usama Nasar's portfolio step by step in an existing TanStack
    - `src/components/brand/logo.tsx`
    - `src/content/site.ts`
    - `public/*` (favicons, manifest, `brand/` SVGs, OG images)
-2. Merge `components.json`: keep your aliases if they differ, but take `style`, `baseColor`,
-   `iconLibrary` and the `registries` block from this bundle.
+2. Merge `components.json`: keep your aliases if they differ, but take `style`, `baseColor`, `iconLibrary` and the `registries` block from this bundle.
 3. Commit: "chore: add design system handoff".
 
 ## How to run the prompts
@@ -24,7 +22,7 @@ These prompts build Usama Nasar's portfolio step by step in an existing TanStack
 - If Claude stops with a question, answer it, don't skip ahead.
 
 | # | Prompt | Result |
-|---|---|---|
+| --- | --- | --- |
 | 01 | Foundation | Tokens, fonts, theme script, root document, Motion provider |
 | 02 | Install components | shadcn, Kibo UI, soundcn installed and restyled |
 | 03 | Brand assets | Logo components, favicons, manifest, OG defaults wired |
@@ -42,6 +40,4 @@ These prompts build Usama Nasar's portfolio step by step in an existing TanStack
 
 ## Design reference
 
-Canvas (for humans): https://claude.ai/artifact/KwEe7wCmtR5YTXSs4ULfb9. Page *Portfolio* has home
-(desktop light, dark, mobile), ⌘K search, blog index and blog post. The agent works from
-`docs/design/`, which describes the same design in full.
+Canvas (for humans): https://claude.ai/artifact/KwEe7wCmtR5YTXSs4ULfb9. Page _Portfolio_ has home (desktop light, dark, mobile), ⌘K search, blog index and blog post. The agent works from `docs/design/`, which describes the same design in full.

@@ -14,10 +14,5 @@
   "intent": true,
   "version": 1,
   "framework": "react",
-  "chosenAddOns": [
-    "vercel",
-    "compiler",
-    "form",
-    "t3env"
-  ]
+  "chosenAddOns": ["vercel", "compiler", "form", "t3env"]
 }

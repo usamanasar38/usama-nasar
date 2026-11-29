@@ -6,8 +6,7 @@ tags: [performance, angular]
 draft: true
 ---
 
-This post is a **draft**. It only renders in development, so the article styles and the build-time
-highlighter can be checked against real markup.
+This post is a **draft**. It only renders in development, so the article styles and the build-time highlighter can be checked against real markup.
 
 ## Headings and lists
 

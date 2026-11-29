@@ -1,14 +1,14 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { profilePageJsonLd, websiteJsonLd } from "@/config/json-ld";
+import {
+  breadcrumbListJsonLd,
+  profilePageJsonLd,
+  websiteJsonLd,
+} from "@/config/json-ld";
 import { TECH_STACK_GROUPS } from "@/features/portfolio/data/tech-stack";
+import { USES, USES_PHOTO, USES_UPDATED } from "@/features/portfolio/data/uses";
+import { hasPublicFile } from "@/lib/public-asset";
 import { jsonLdScript } from "@/lib/seo";
-
-/**
- * Data that only the server needs to touch. JSON-LD pulls in the whole tech stack
- * (the simple-icons objects for `knowsAbout`), so it's built here and handed to head()
- * through loaders instead of being bundled for the client.
- */
 
 /** Serialised (and <-escaped) JSON-LD, ready for a head() script tag. */
 export const getSiteJsonLd = createServerFn({ method: "GET" }).handler(
@@ -30,4 +30,33 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(() => ({
   })),
 }));
 
-export type StackGroup = Awaited<ReturnType<typeof getHomeData>>["stack"][number];
+export type StackGroup = Awaited<
+  ReturnType<typeof getHomeData>
+>["stack"][number];
+
+/** /uses: groups, last-updated date, optional desk photo and breadcrumb JSON-LD. */
+export const getUsesData = createServerFn({ method: "GET" }).handler(() => ({
+  groups: USES.map((group) => ({
+    items: group.items.map((item) => ({
+      href: item.href,
+      key: item.key,
+      description: item.description,
+      status: item.status,
+      title: item.title,
+    })),
+    key: group.key,
+    title: group.title,
+  })),
+  photo: hasPublicFile(USES_PHOTO.src) ? USES_PHOTO : undefined,
+  updated: USES_UPDATED,
+  jsonLd: jsonLdScript(
+    breadcrumbListJsonLd([
+      { href: "/", name: "Home" },
+      { href: "/uses", name: "Uses" },
+    ])
+  ).children,
+}));
+
+export type UsesGroupData = Awaited<
+  ReturnType<typeof getUsesData>
+>["groups"][number];

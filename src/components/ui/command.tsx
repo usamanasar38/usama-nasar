@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Command as CommandPrimitive } from "cmdk"
-import { cn } from "@/lib/utils"
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { Command as CommandPrimitive } from "cmdk";
+import * as React from "react";
 
 import {
   Dialog,
@@ -10,8 +10,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { MagnifyingGlassIcon } from "@phosphor-icons/react"
+} from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 function Command({
   className,
@@ -21,12 +21,12 @@ function Command({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden bg-popover text-popover-foreground",
+        "bg-popover text-popover-foreground flex size-full flex-col overflow-hidden",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 /**
@@ -41,17 +41,17 @@ function CommandDialog({
   showCloseButton = false,
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
-  title?: string
-  description?: string
-  className?: string
-  showCloseButton?: boolean
-  children: React.ReactNode
+  title?: string;
+  description?: string;
+  className?: string;
+  showCloseButton?: boolean;
+  children: React.ReactNode;
 }) {
   return (
     <Dialog {...props}>
       <DialogContent
         className={cn(
-          "top-[12vh] max-w-[calc(100%-2rem)] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-[580px] data-open:animate-none data-closed:animate-none",
+          "top-[12vh] max-w-[calc(100%-2rem)] translate-y-0 gap-0 overflow-hidden p-0 data-closed:animate-none data-open:animate-none sm:max-w-[580px]",
           className
         )}
         overlayClassName="data-open:animate-none data-closed:animate-none"
@@ -65,7 +65,7 @@ function CommandDialog({
         {children}
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 function CommandInput({
@@ -74,7 +74,7 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input> & {
   /** Rendered at the end of the input row, e.g. an "esc" Kbd. */
-  children?: React.ReactNode
+  children?: React.ReactNode;
 }) {
   return (
     <div
@@ -83,11 +83,11 @@ function CommandInput({
     >
       <MagnifyingGlassIcon
         aria-hidden
-        className="size-[18px] shrink-0 text-muted-foreground"
+        className="text-muted-foreground size-[18px] shrink-0"
       />
       <CommandPrimitive.Input
         className={cn(
-          "h-full w-full bg-transparent text-body outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+          "text-body placeholder:text-muted-foreground h-full w-full bg-transparent outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
         data-slot="command-input"
@@ -95,7 +95,7 @@ function CommandInput({
       />
       {children}
     </div>
-  )
+  );
 }
 
 function CommandList({
@@ -106,12 +106,12 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "max-h-[min(420px,60vh)] scroll-py-2 overflow-y-auto overflow-x-hidden overscroll-contain p-2 outline-none",
+        "max-h-[min(420px,60vh)] scroll-py-2 overflow-x-hidden overflow-y-auto overscroll-contain p-2 outline-none",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 function CommandEmpty({
@@ -121,10 +121,13 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("py-10 text-center text-small text-muted-foreground", className)}
+      className={cn(
+        "text-small text-muted-foreground py-10 text-center",
+        className
+      )}
       {...props}
     />
-  )
+  );
 }
 
 function CommandGroup({
@@ -135,12 +138,12 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:pt-2.5 **:[[cmdk-group-heading]]:pb-1.5 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-micro **:[[cmdk-group-heading]]:text-muted-foreground",
+        "text-foreground **:[[cmdk-group-heading]]:text-micro **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:pt-2.5 **:[[cmdk-group-heading]]:pb-1.5 **:[[cmdk-group-heading]]:font-mono",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 function CommandSeparator({
@@ -150,10 +153,10 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("-mx-1 my-1 h-px bg-border/50", className)}
+      className={cn("bg-border/50 -mx-1 my-1 h-px", className)}
       {...props}
     />
-  )
+  );
 }
 
 function CommandItem({
@@ -165,14 +168,14 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex h-10 cursor-default select-none items-center gap-3 rounded-[10px] px-3 text-small outline-hidden data-[disabled=true]:pointer-events-none data-selected:bg-muted data-selected:text-foreground data-[disabled=true]:opacity-50 [&_svg:not([class*='size-'])]:size-[17px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-selected:*:[svg]:text-foreground",
+        "group/command-item text-small data-selected:bg-muted data-selected:text-foreground [&_svg]:text-muted-foreground data-selected:*:[svg]:text-foreground relative flex h-10 cursor-default items-center gap-3 rounded-[10px] px-3 outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[17px]",
         className
       )}
       {...props}
     >
       {children}
     </CommandPrimitive.Item>
-  )
+  );
 }
 
 function CommandShortcut({
@@ -183,12 +186,12 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto font-mono text-caption text-muted-foreground",
+        "text-caption text-muted-foreground ml-auto font-mono",
         className
       )}
       {...props}
     />
-  )
+  );
 }
 
 export {
@@ -201,4 +204,4 @@ export {
   CommandItem,
   CommandShortcut,
   CommandSeparator,
-}
+};

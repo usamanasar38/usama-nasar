@@ -18,11 +18,14 @@ export const Route = createFileRoute("/rss.xml")({
           .map((post) => ({
             date: post.date,
             description: post.description,
-            html: renderToStaticMarkup(createElement(MDXContent, { code: post.body })),
+            html: renderToStaticMarkup(
+              createElement(MDXContent, { code: post.body })
+            ),
             slug: post.slug,
             tags: post.tags,
             title: post.title,
           }));
+
         return new Response(rssXml(items), {
           headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
         });

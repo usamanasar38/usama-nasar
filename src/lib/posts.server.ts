@@ -25,18 +25,20 @@ export const publishedPosts = () =>
     .filter((post) => !(import.meta.env.PROD && post.draft))
     .toSorted((a, b) => b.date.localeCompare(a.date));
 
-export const summarise = (post: Post): PostSummary => ({
-  cover: post.cover,
-  coverAlt: post.coverAlt,
-  date: post.date,
-  description: post.description,
-  draft: post.draft,
-  readingTime: post.readingTime,
-  slug: post.slug,
-  tags: post.tags,
-  title: post.title,
-  updated: post.updated,
-});
+/** The fields a post list needs, without the body. */
+export const summarise = (post: Post) =>
+  ({
+    cover: post.cover,
+    coverAlt: post.coverAlt,
+    date: post.date,
+    description: post.description,
+    draft: post.draft,
+    readingTime: post.readingTime,
+    slug: post.slug,
+    tags: post.tags,
+    title: post.title,
+    updated: post.updated,
+  }) satisfies PostSummary;
 
 /** Every tag in use, alphabetical. */
 export const allTags = () =>

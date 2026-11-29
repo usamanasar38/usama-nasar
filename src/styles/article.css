@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Blog / long-form article styles
+   Writing / long-form article styles
    Wrap rendered MDX or markdown in <article class="article">…</article>.
    Code blocks: Shiki via rehype-pretty-code, dual themes
    vitesse-light / vitesse-black, highlighted at build time (no runtime JS).

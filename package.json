@@ -1,7 +1,6 @@
 {
   "name": "usamanasar.dev",
   "private": true,
-  "type": "module",
   "homepage": "https://usamanasar.dev/",
   "author": {
     "name": "Usama Nasar",
@@ -19,6 +18,7 @@
     "type": "git",
     "url": "https://github.com/usamanasar38/usama-nasar"
   },
+  "type": "module",
   "imports": {
     "#/*": "./src/*"
   },
@@ -30,7 +30,9 @@
     "check": "ultracite check",
     "fix": "ultracite fix",
     "typecheck": "tsc --noEmit",
-    "og": "node scripts/generate-og.ts"
+    "og": "node scripts/generate-og.ts",
+    "banner": "node scripts/generate-banners.ts",
+    "assets": "pnpm og && pnpm banner"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -20,10 +20,12 @@ import { Route as RecognitionDotmdRouteImport } from './routes/recognition[.]md'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as UsesRouteImport } from './routes/uses'
+import { Route as UsesDotmdRouteImport } from './routes/uses[.]md'
 import { Route as VcardRouteImport } from './routes/vcard'
-import { Route as BlogIndexRouteImport } from './routes/blog/index'
-import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
-import { Route as BlogChar123slugChar125DotmdRouteImport } from './routes/blog/{$slug}[.]md'
+import { Route as WritingIndexRouteImport } from './routes/writing/index'
+import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
+import { Route as WritingChar123slugChar125DotmdRouteImport } from './routes/writing/{$slug}[.]md'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -80,25 +82,35 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsesRoute = UsesRouteImport.update({
+  id: '/uses',
+  path: '/uses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsesDotmdRoute = UsesDotmdRouteImport.update({
+  id: '/uses.md',
+  path: '/uses.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VcardRoute = VcardRouteImport.update({
   id: '/vcard',
   path: '/vcard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
+const WritingIndexRoute = WritingIndexRouteImport.update({
+  id: '/writing/',
+  path: '/writing/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
+const WritingSlugRoute = WritingSlugRouteImport.update({
+  id: '/writing/$slug',
+  path: '/writing/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogChar123slugChar125DotmdRoute =
-  BlogChar123slugChar125DotmdRouteImport.update({
-    id: '/blog/{$slug}.md',
-    path: '/blog/{$slug}.md',
+const WritingChar123slugChar125DotmdRoute =
+  WritingChar123slugChar125DotmdRouteImport.update({
+    id: '/writing/{$slug}.md',
+    path: '/writing/{$slug}.md',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -114,10 +126,12 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/uses': typeof UsesRoute
+  '/uses.md': typeof UsesDotmdRoute
   '/vcard': typeof VcardRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/blog/{$slug}.md': typeof BlogChar123slugChar125DotmdRoute
-  '/blog/': typeof BlogIndexRoute
+  '/writing/$slug': typeof WritingSlugRoute
+  '/writing/{$slug}.md': typeof WritingChar123slugChar125DotmdRoute
+  '/writing/': typeof WritingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,10 +145,12 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/uses': typeof UsesRoute
+  '/uses.md': typeof UsesDotmdRoute
   '/vcard': typeof VcardRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/blog/{$slug}.md': typeof BlogChar123slugChar125DotmdRoute
-  '/blog': typeof BlogIndexRoute
+  '/writing/$slug': typeof WritingSlugRoute
+  '/writing/{$slug}.md': typeof WritingChar123slugChar125DotmdRoute
+  '/writing': typeof WritingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -149,10 +165,12 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/uses': typeof UsesRoute
+  '/uses.md': typeof UsesDotmdRoute
   '/vcard': typeof VcardRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/blog/{$slug}.md': typeof BlogChar123slugChar125DotmdRoute
-  '/blog/': typeof BlogIndexRoute
+  '/writing/$slug': typeof WritingSlugRoute
+  '/writing/{$slug}.md': typeof WritingChar123slugChar125DotmdRoute
+  '/writing/': typeof WritingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -168,10 +186,12 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/uses'
+    | '/uses.md'
     | '/vcard'
-    | '/blog/$slug'
-    | '/blog/{$slug}.md'
-    | '/blog/'
+    | '/writing/$slug'
+    | '/writing/{$slug}.md'
+    | '/writing/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -185,10 +205,12 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/uses'
+    | '/uses.md'
     | '/vcard'
-    | '/blog/$slug'
-    | '/blog/{$slug}.md'
-    | '/blog'
+    | '/writing/$slug'
+    | '/writing/{$slug}.md'
+    | '/writing'
   id:
     | '__root__'
     | '/'
@@ -202,10 +224,12 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/uses'
+    | '/uses.md'
     | '/vcard'
-    | '/blog/$slug'
-    | '/blog/{$slug}.md'
-    | '/blog/'
+    | '/writing/$slug'
+    | '/writing/{$slug}.md'
+    | '/writing/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -220,10 +244,12 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  UsesRoute: typeof UsesRoute
+  UsesDotmdRoute: typeof UsesDotmdRoute
   VcardRoute: typeof VcardRoute
-  BlogSlugRoute: typeof BlogSlugRoute
-  BlogChar123slugChar125DotmdRoute: typeof BlogChar123slugChar125DotmdRoute
-  BlogIndexRoute: typeof BlogIndexRoute
+  WritingSlugRoute: typeof WritingSlugRoute
+  WritingChar123slugChar125DotmdRoute: typeof WritingChar123slugChar125DotmdRoute
+  WritingIndexRoute: typeof WritingIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -305,6 +331,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uses': {
+      id: '/uses'
+      path: '/uses'
+      fullPath: '/uses'
+      preLoaderRoute: typeof UsesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uses.md': {
+      id: '/uses.md'
+      path: '/uses.md'
+      fullPath: '/uses.md'
+      preLoaderRoute: typeof UsesDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vcard': {
       id: '/vcard'
       path: '/vcard'
@@ -312,25 +352,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VcardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/': {
-      id: '/blog/'
-      path: '/blog'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
+    '/writing/': {
+      id: '/writing/'
+      path: '/writing'
+      fullPath: '/writing/'
+      preLoaderRoute: typeof WritingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
+    '/writing/$slug': {
+      id: '/writing/$slug'
+      path: '/writing/$slug'
+      fullPath: '/writing/$slug'
+      preLoaderRoute: typeof WritingSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/{$slug}.md': {
-      id: '/blog/{$slug}.md'
-      path: '/blog/{$slug}.md'
-      fullPath: '/blog/{$slug}.md'
-      preLoaderRoute: typeof BlogChar123slugChar125DotmdRouteImport
+    '/writing/{$slug}.md': {
+      id: '/writing/{$slug}.md'
+      path: '/writing/{$slug}.md'
+      fullPath: '/writing/{$slug}.md'
+      preLoaderRoute: typeof WritingChar123slugChar125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -348,10 +388,12 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  UsesRoute: UsesRoute,
+  UsesDotmdRoute: UsesDotmdRoute,
   VcardRoute: VcardRoute,
-  BlogSlugRoute: BlogSlugRoute,
-  BlogChar123slugChar125DotmdRoute: BlogChar123slugChar125DotmdRoute,
-  BlogIndexRoute: BlogIndexRoute,
+  WritingSlugRoute: WritingSlugRoute,
+  WritingChar123slugChar125DotmdRoute: WritingChar123slugChar125DotmdRoute,
+  WritingIndexRoute: WritingIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

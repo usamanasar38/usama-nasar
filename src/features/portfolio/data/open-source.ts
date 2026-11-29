@@ -1,4 +1,4 @@
-import type { OpenSourceContribution } from "@/features/portfolio/types/open-source"
+import type { OpenSourceContribution } from "@/features/portfolio/types/open-source";
 
 export const OPEN_SOURCE: OpenSourceContribution[] = [
   {
@@ -14,4 +14,4 @@ export const OPEN_SOURCE: OpenSourceContribution[] = [
     image: "/media/continue-dev.png",
     skills: ["TypeScript", "VS Code Extension", "AI"],
   },
-]
+];

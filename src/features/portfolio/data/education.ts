@@ -1,4 +1,4 @@
-import type { Education } from "@/features/portfolio/types/education"
+import type { Education } from "@/features/portfolio/types/education";
 
 export const EDUCATION: Education[] = [
   {
@@ -11,4 +11,4 @@ export const EDUCATION: Education[] = [
     period: { start: "2015", end: "2019" },
     isExpanded: true,
   },
-]
+];

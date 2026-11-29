@@ -2,17 +2,16 @@ import { ArrowUpRightIcon, CaretDownIcon } from "@phosphor-icons/react";
 import type { MouseEvent } from "react";
 
 import { CompanyMark } from "@/components/site/company-mark";
-import { EXTERNAL, NewTabNote } from "@/components/site/external-note";
-import {
-  InlineMarkdown,
-  markdownLines,
-} from "@/components/site/inline-markdown";
+import { EXTERNAL } from "@/components/site/external";
+import { NewTabNote } from "@/components/site/external-note";
+import { InlineMarkdown } from "@/components/site/inline-markdown";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ShowMore } from "@/components/site/show-more";
 import { Badge } from "@/components/ui/badge";
 import { PROJECTS_HOME } from "@/features/portfolio/data/projects";
 import { formatPeriod, periodDateTime } from "@/features/portfolio/lib/format";
 import type { Project } from "@/features/portfolio/types/projects";
+import { markdownLines } from "@/lib/markdown-lines";
 import { useSounds } from "@/lib/sound";
 
 const Period = ({ project }: { project: Project }) => {
@@ -86,7 +85,7 @@ const ProjectRow = ({ project }: { project: Project }) => {
           )}
           <CaretDownIcon
             aria-hidden
-            className="text-muted-foreground size-4 shrink-0 transition-transform duration-200 ease-in-out-quint group-open/project:rotate-180 motion-reduce:transition-none"
+            className="text-muted-foreground ease-in-out-quint size-4 shrink-0 transition-transform duration-200 group-open/project:rotate-180 motion-reduce:transition-none"
           />
         </summary>
         <div className="flex flex-col gap-3 pb-4 pl-13.5">
