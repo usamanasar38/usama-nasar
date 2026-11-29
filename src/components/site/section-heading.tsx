@@ -1,11 +1,14 @@
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   CheckIcon,
   LinkSimpleIcon,
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { EXTERNAL } from "@/components/site/external";
+import { NewTabNote } from "@/components/site/external-note";
 import { IconSwap } from "@/components/site/icon-swap";
 import { useCopy } from "@/hooks/use-copy";
 import { useSounds } from "@/lib/sound";
@@ -51,6 +54,45 @@ const CopyLinkButton = ({ anchor }: { anchor: string }) => {
   );
 };
 
+const HEADING_LINK =
+  "group text-muted-foreground text-small hover:text-foreground inline-flex items-center gap-1 transition-colors";
+
+const HeadingLink = ({ link }: { link: SectionHeadingProps["link"] }) => {
+  const { hoverProps } = useSounds();
+
+  if (link === undefined) {
+    return null;
+  }
+
+  if ("href" in link) {
+    return (
+      <a
+        className={HEADING_LINK}
+        href={link.href}
+        {...EXTERNAL}
+        {...hoverProps}
+      >
+        {link.label}
+        <ArrowUpRightIcon
+          aria-hidden
+          className="ease-out-quint size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+        />
+        <NewTabNote />
+      </a>
+    );
+  }
+
+  return (
+    <Link className={HEADING_LINK} to={link.to} {...hoverProps}>
+      {link.label}
+      <ArrowRightIcon
+        aria-hidden
+        className="ease-out-quint size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+      />
+    </Link>
+  );
+};
+
 interface SectionHeadingProps {
   id: string;
   /** Hash the heading links to: the id of the enclosing `<section>`. */
@@ -58,8 +100,8 @@ interface SectionHeadingProps {
   children: ReactNode;
   /** Shows "(11)" in mono next to the title. */
   count?: number;
-  /** Shows "All posts →" style link on the right. */
-  link?: { label: string; to: "/writing" };
+  /** Shows "All posts →" style link on the right; `href` opens an external page in a new tab. */
+  link?: { label: string; to: "/writing" } | { label: string; href: string };
 }
 
 /**
@@ -73,37 +115,21 @@ export const SectionHeading = ({
   children,
   count,
   link,
-}: SectionHeadingProps) => {
-  const { hoverProps } = useSounds();
-
-  return (
-    <div className="mb-5 flex items-baseline justify-between gap-4">
-      <div className="group/heading flex items-center gap-1.5">
-        <h2 className="text-section" id={id}>
-          <a className="rounded-sm" href={`#${anchor}`}>
-            {children}
-            {count === undefined ? null : (
-              <sup className="text-caption text-muted-foreground ml-1 font-mono">
-                ({count})
-              </sup>
-            )}
-          </a>
-        </h2>
-        <CopyLinkButton anchor={anchor} />
-      </div>
-      {link === undefined ? null : (
-        <Link
-          className="group text-muted-foreground text-small hover:text-foreground inline-flex items-center gap-1 transition-colors"
-          to={link.to}
-          {...hoverProps}
-        >
-          {link.label}
-          <ArrowRightIcon
-            aria-hidden
-            className="ease-out-quint size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />
-        </Link>
-      )}
+}: SectionHeadingProps) => (
+  <div className="mb-5 flex items-baseline justify-between gap-4">
+    <div className="group/heading flex items-center gap-1.5">
+      <h2 className="text-section" id={id}>
+        <a className="rounded-sm" href={`#${anchor}`}>
+          {children}
+          {count === undefined ? null : (
+            <sup className="text-caption text-muted-foreground ml-1 font-mono">
+              ({count})
+            </sup>
+          )}
+        </a>
+      </h2>
+      <CopyLinkButton anchor={anchor} />
     </div>
-  );
-};
+    <HeadingLink link={link} />
+  </div>
+);

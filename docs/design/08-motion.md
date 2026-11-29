@@ -9,6 +9,7 @@
 | Wave draws in | `un-draw` utility (stroke-dashoffset) | Header logo, full page load |
 | Route-loading signal | `un-signal` utility | Header logo while the router is pending |
 | Cursor blink | `un-blink` | Footer `> un_`; the `cd ..` back link's cursor, on hover / keyboard focus only (`motion-safe:group-hover:un-blink`) |
+| Testimonial rows | `un-marquee`: the track holds its cards twice and slides `translateX(-50%)`, linear, 14s per card (`--marquee-cards`), second row `un-marquee-reverse`. Pauses on hover and focus-within. Off under reduced motion | Home testimonials |
 | Scroll-progress ring | `un-progress` (`animation-timeline: scroll()`) | Back-to-top |
 | Back-to-top reveal | `un-reveal` (scroll-driven, 120–400px) | Back-to-top |
 | Show all open/close | `grid-template-rows` 0fr → 1fr, 500ms ease-out-quint to open, 250ms to close. The only entrance: rows inside don't animate (no double entry) | Experience, projects |

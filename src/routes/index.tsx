@@ -8,6 +8,7 @@ import { Intro } from "@/components/home/intro";
 import { Overview } from "@/components/home/overview";
 import { Projects } from "@/components/home/projects";
 import { Stack } from "@/components/home/stack";
+import { Testimonials } from "@/components/home/testimonials";
 import { WritingSection } from "@/components/home/writing";
 import { getHomeData } from "@/lib/portfolio.functions";
 import { getPosts } from "@/lib/posts";
@@ -24,6 +25,7 @@ const Home = () => {
       <Stack groups={stack} />
       <ExperienceSection />
       <Projects />
+      <Testimonials />
       <WritingSection posts={posts} />
       <Education />
       <Recognition />

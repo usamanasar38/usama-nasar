@@ -30,10 +30,11 @@ No dividers anywhere. Each section after the hero starts with a `SectionHeading`
 | 3 | Stack | Stack | 5 groups of linked pill chips (languages, frontend, backend & data, ai & tooling, observability & infra) |
 | 4 | Experience `#experience` | Experience (counter) | 4 `<details>` rows + Show all |
 | 5 | Projects `#projects` | Projects (counter) | 4 cards (2-col) + Show all |
-| 6 | Writing `#writing` | Writing (All posts →) | Latest 4 post cards (2-col) |
-| 7 | Education | Education | Credential rows |
-| 8 | Recognition | Recognition | Credential rows |
-| 9 | Contact `#contact` | "Say hi." large + sound pill | Contact links |
+| 6 | Testimonials `#testimonials` | Testimonials (On LinkedIn ↗) | LinkedIn recommendations in two drifting rows (see 03-components.md#testimonials) |
+| 7 | Writing `#writing` | Writing (All posts →) | Latest 4 post cards (2-col) |
+| 8 | Education | Education | Credential rows |
+| 9 | Recognition | Recognition | Credential rows |
+| 10 | Contact `#contact` | "Say hi." large + sound pill | Contact links |
 
 If a list is empty after hiding drafts, the section is not rendered.
 

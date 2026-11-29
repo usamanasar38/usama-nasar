@@ -5,7 +5,7 @@ export interface Certification {
   instructor?: string;
   /**
    * Icon key for the issuer; unknown keys fall back to a generic certificate icon.
-   * Supported: "pluralsight" | "aihero" | "coursera" | "vercel" | "google".
+   * Supported: "pluralsight" | "aihero" | "coursera" | "meta" | "vercel" | "google".
    */
   issuerIconName?: string;
   /** "YYYY-MM-DD" preferred; "YYYY-MM" or "YYYY" when the exact date isn't known */

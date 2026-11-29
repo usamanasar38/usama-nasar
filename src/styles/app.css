@@ -397,6 +397,27 @@
     un-fade-in 160ms 150ms forwards;
 }
 
+/* Testimonial rows: the track holds its cards twice and slides by one copy, so the
+   loop is seamless. Pauses while hovered or while a card has focus. */
+@utility un-marquee {
+  animation: un-marquee calc(var(--marquee-cards, 4) * 14s) linear infinite;
+}
+
+@utility un-marquee-reverse {
+  animation-direction: reverse;
+}
+
+.un-marquee-row:hover .un-marquee,
+.un-marquee-row:focus-within .un-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes un-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Terminal cursor in the footer prompt. */
 @utility un-blink {
   animation: var(--animate-un-blink);
@@ -602,7 +623,8 @@
   }
   .un-draw,
   .un-blink,
-  .un-heartbeat {
+  .un-heartbeat,
+  .un-marquee {
     animation: none;
   }
   .un-signal {

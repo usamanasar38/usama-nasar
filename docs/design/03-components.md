@@ -107,6 +107,15 @@ Separate sections ("Education", "Recognition"). Row: 40px `rounded-full bg-muted
 
 "Say hi." (`text-h2` size 48px on desktop, `text-h1` scale) + one muted line, with a pill sound toggle on the right. Then big links: index (`01`…), label `text-say`, hint (≥ md), `ArrowUpRightIcon` that nudges up-right. Hover and focus play the next note of the pentatonic run (`note(i)`); click plays `click`. No dividers between rows.
 
+## Testimonials [custom] → `src/components/home/testimonials.tsx` {#testimonials}
+
+- Data: `src/features/portfolio/data/testimonials.ts`, quoted verbatim, in display order. Each entry has a `platform` (today only `linkedin`; add a key and an icon to `PLATFORMS` for a new source), the full `quote`, and an optional `excerpt`: verbatim words from the quote, cuts marked with "…". An author name with `[BRACKETS]` hides the card until it's filled. `authorTagline` and `authorAvatar` are optional: no tagline when it isn't known, initials on a `bg-muted` disc when there's no photo. Avatars are 96px WebP files in `public/images/testimonials/`, never hot-linked.
+- `SectionHeading` "Testimonials" with an external "On LinkedIn ↗" link to the recommendations page (`link={{ href, label }}`).
+- Two rows that drift in opposite directions (`un-marquee`, see 08-motion.md). Four or more cards: alternate cards go to each row. Fewer: both rows show every card, the second reversed and `aria-hidden`. Each row repeats its cards to at least 4 per copy so the loop has no gap, and every repeat is `aria-hidden` with its link at `tabIndex={-1}`, so assistive tech and Tab reach each card once. Never `inert`: browsers drop hover and clicks on inert elements, and most cards on screen are repeats. Edges fade with `mask-x-from-90%`.
+- Card: `<figure>` `rounded-xl border p-5`, `w-[min(24rem,80vw)]`, hover `bg-muted`. The excerpt (or the quote) in `text-small text-foreground`, `line-clamp-3`. Platform icon top right, 18px, muted → foreground on hover. Caption: 40px round avatar, grayscale → full colour on card hover; name, then tagline.
+- The whole card is one link: the name's `<a>` carries an inset span over the card and opens `url` in a new tab (`EXTERNAL` + `NewTabNote`). Accessible name "{name}: recommendation on {platform}". Keyboard focus draws the 2px ring around the card (`has-focus-visible:outline-2`).
+- Reduced motion: no animation, one still row that scrolls horizontally, repeats and the second row hidden.
+
 ## Back link `cd ..` [custom] → `src/components/site/go-back.tsx` {#go-back}
 
 - Every page except `/`, between `<main>` and the footer, in `max-w-site` with `pt-20`. `<nav aria-label="Back">` holding one link.
