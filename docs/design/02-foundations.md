@@ -37,7 +37,7 @@ Rules: blue never fills a large area. Hover = `bg-muted`, not blue. Active tag f
 | `text-display` | 40 → 64 px (fluid) | 1.0 | 600 · −4% | Name in the hero |
 | `text-h1` | 32 → 44 | 1.1 | 600 · −3.5% | Page titles, post titles |
 | `text-h2` | 24 → 28 | 1.2 | 600 · −2.5% | Big section headings ("Say hi.", page sections) |
-| `text-section` | 24 | 1.2 | 600 · −2.5% | Home section titles ("Experience", "Projects", "Blog") |
+| `text-section` | 24 | 1.2 | 600 · −2.5% | Home section titles ("Experience", "Projects", "Writing") |
 | `text-h3` | 17 | 1.35 | 600 · −1% | Card titles, post card titles |
 | `text-say` | 26 → 32 | 1.2 | 500 · −2% | Contact links |
 | `text-lead` | 18 | 1.65 | 400 | Hero intro, post lead (muted) |
@@ -54,11 +54,11 @@ Headings get `text-wrap: balance`, paragraphs `text-wrap: pretty` (in the base l
 
 ## Layout
 
-- One centred column: `mx-auto max-w-site px-5 md:px-6` (768px) for header, home, blog index and footer.
+- One centred column: `mx-auto max-w-site px-5 md:px-6` (768px) for header, home, writing index and footer.
 - **Sections are separated by space only.** No borders, rules or alternating backgrounds between sections. Each section starts with a `SectionHeading` (`text-section`, optional mono counter or "All posts →").
 - Vertical rhythm: hero `pt-14`, each following section `mt-16 md:mt-20` (64/80px), contact `mt-24`, footer `pt-14 pb-32` (room for the dock).
 - Inside sections, rows are separated by gap and hover backgrounds, not lines. Cards keep their own border.
-- Blog post: `max-w-post` (1040px) with `grid lg:grid-cols-[minmax(0,1fr)_200px] gap-16`; article `max-w-reading` (680px).
+- Post: `max-w-post` (1040px) with `grid lg:grid-cols-[minmax(0,1fr)_200px] gap-16`; article `max-w-reading` (680px).
 - Breakpoints: Tailwind defaults. `md` (768) switches header nav, dock and 2-column grids; `lg` (1024) shows the post table of contents.
 
 ## Spacing
@@ -73,7 +73,7 @@ Two rules: **anything round you click or read as a label is a pill or a circle; 
 | --- | --- | --- |
 | Circle | `rounded-full` | Avatar photo, icon discs (overview, experience, education), back-to-top button, status dot |
 | Pill | `rounded-full` | Chips (social, stack, tags, filters), buttons, search fields, kbd, dock, badge |
-| Surface | `rounded-xl` (10px) | Project cards, blog covers and images, experience hover rows |
+| Surface | `rounded-xl` (10px) | Project cards, post covers and images, experience hover rows |
 | Dialog | `rounded-2xl` (16px) | Command palette |
 | Code | `rounded-lg` (6px) | Code blocks and their title bar; `rounded-sm` (2px) inline code |
 
@@ -97,7 +97,7 @@ Flat by default: borders, not shadows. Only floating layers get a shadow: dock a
 | Back to top | `ArrowUpIcon` |
 | External link | `ArrowUpRightIcon` |
 | Expand | `CaretDownIcon` |
-| Nav: home / projects / blog | `HouseIcon` / `FolderSimpleIcon` / `NotebookIcon` |
+| Nav: home / projects / writing | `HouseIcon` / `FolderSimpleIcon` / `NotebookIcon` |
 | Search: uses page | `DesktopIcon` |
 | Social | `GithubLogoIcon`, `LinkedinLogoIcon`, `XLogoIcon`, `FileTextIcon` (résumé) |
 | Overview facts | `CodeIcon` (role), `HourglassSimpleIcon` (experience), `MapPinIcon` (based in), `ClockIcon` (local time), `EnvelopeSimpleIcon` (email), `PhoneIcon` (phone) |
@@ -138,4 +138,4 @@ UI sounds come from **soundcn** (CC0, base64 MP3 played through the Web Audio AP
 | `rise` | Back to top |
 | `note(i)` | Contact links: each row plays the next step of a pentatonic run |
 
-Rules: on by default; toggles in the dock, the contact section and ⌘K, saved in `localStorage` (`un:sound`). Nothing plays or loads before the first click or key press. Volumes stay ≤ 0.5. Never play on scroll, on page load, or for anything that happens without the user doing something. Sound never carries meaning on its own.
+Rules: on by default; toggles in the dock, the contact section, ⌘K and the `M` key (no modifiers, ignored in text fields), saved in `localStorage` (`un:sound`). Nothing plays or loads before the first click or key press. Volumes stay ≤ 0.5. Never play on scroll, on page load, or for anything that happens without the user doing something. Sound never carries meaning on its own.

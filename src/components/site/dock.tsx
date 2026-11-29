@@ -159,23 +159,20 @@ const CopyEmailButton = () => {
 };
 
 const SoundToggleButton = () => {
-  const { enabled, toggle, hoverProps } = useSounds();
-  const [interacted, setInteracted] = useState(false);
+  const { enabled, toggle, toggled, hoverProps } = useSounds();
 
   return (
-    <DockTooltip label={enabled ? "Sound on" : "Sound off"}>
+    <DockTooltip label={enabled ? "Sound on (M)" : "Sound off (M)"}>
       <button
+        aria-keyshortcuts="M"
         aria-label="Sound"
         aria-pressed={enabled}
         className={ICON_BUTTON}
-        onClick={() => {
-          setInteracted(true);
-          toggle();
-        }}
+        onClick={toggle}
         type="button"
         {...hoverProps}
       >
-        <IconSwap animate={interacted} swapKey={enabled ? "on" : "off"}>
+        <IconSwap animate={toggled} swapKey={enabled ? "on" : "off"}>
           {enabled ? (
             <SpeakerHighIcon aria-hidden className="size-[18px]" />
           ) : (
@@ -288,10 +285,10 @@ const MobileDock = () => {
         </li>
         <li>
           <Link
-            aria-label="Blog"
+            aria-label="Writing"
             className={MOBILE_ITEM}
             onClick={tap}
-            to="/blog"
+            to="/writing"
           >
             <NotebookIcon aria-hidden className="size-5" />
           </Link>

@@ -37,7 +37,7 @@ export interface SeoInput {
   /** Page title without the site name; omit on the home page */
   title?: string;
   description?: string;
-  /** Site path for the canonical URL, e.g. "/blog/hello" */
+  /** Site path for the canonical URL, e.g. "/writing/hello" */
   path: string;
   /** Absolute or site-relative OG image (1200×630); defaults to the light default */
   image?: string;
@@ -45,7 +45,7 @@ export interface SeoInput {
   type?: "website" | "profile" | "article";
   /** Article fields when type = "article" */
   article?: { publishedTime: string; modifiedTime?: string; tags?: string[] };
-  /** Alternate markdown version (LLMs): "/blog/hello.md" */
+  /** Alternate markdown version (LLMs): "/writing/hello.md" */
   markdownPath?: string;
   /** JSON-LD objects to embed */
   jsonLd?: JsonLd[];
@@ -61,7 +61,7 @@ export const jsonLdScript = (data: JsonLd) =>
 
 /**
  * head() for a route: title, description, canonical, Open Graph, Twitter and JSON-LD tags.
- * `head: () => seo({ title: "Blog", description: "…", path: "/blog" })`
+ * `head: () => seo({ title: "Writing", description: "…", path: "/writing" })`
  */
 export const seo = (input: SeoInput) => {
   const title =
@@ -182,7 +182,7 @@ export const rootHead = () => {
         rel: "alternate",
         type: "application/rss+xml",
         href: absoluteUrl("/rss.xml"),
-        title: `${SITE_INFO.name} — Blog`,
+        title: `${SITE_INFO.name} — Writing`,
       },
       {
         rel: "alternate",

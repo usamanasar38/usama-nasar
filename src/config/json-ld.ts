@@ -112,26 +112,26 @@ export interface BlogPostingInput {
   image: string;
 }
 
-/** The /blog index, listing every post. */
+/** The /writing index, listing every post. */
 export const blogJsonLd = (posts: BlogPostingInput[]) =>
   ({
     "@context": "https://schema.org",
     "@type": "Blog",
-    "@id": absoluteUrl("/blog"),
-    url: absoluteUrl("/blog"),
-    name: `${SITE_INFO.name} — Blog`,
+    "@id": absoluteUrl("/writing"),
+    url: absoluteUrl("/writing"),
+    name: `${SITE_INFO.name} — Writing`,
     author: { "@id": JSON_LD_ID.person },
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting" as const,
       headline: p.title,
-      url: absoluteUrl(`/blog/${p.slug}`),
+      url: absoluteUrl(`/writing/${p.slug}`),
       datePublished: p.date,
     })),
   }) satisfies WithContext<Blog>;
 
 /** One blog post. */
 export const blogPostingJsonLd = (post: BlogPostingInput) => {
-  const url = absoluteUrl(`/blog/${post.slug}`);
+  const url = absoluteUrl(`/writing/${post.slug}`);
 
   return {
     "@context": "https://schema.org",

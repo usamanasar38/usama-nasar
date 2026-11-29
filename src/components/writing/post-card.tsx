@@ -7,9 +7,9 @@ import { useSounds } from "@/lib/sound";
 
 interface PostCardProps {
   post: PostSummary;
-  /** h3 under the home "Blog" heading, h2 on /blog. */
+  /** h3 under the home "Writing" heading, h2 on /writing. */
   as?: "h2" | "h3";
-  /** Eager + high fetch priority: only the first card on /blog. */
+  /** Eager + high fetch priority: only the first card on /writing. */
   priority?: boolean;
 }
 
@@ -26,7 +26,7 @@ export const PostCard = ({
     <Link
       className="group flex flex-col gap-3 rounded-xl"
       params={{ slug: post.slug }}
-      to="/blog/$slug"
+      to="/writing/$slug"
       {...hoverProps}
     >
       <div className="bg-muted aspect-[1200/630] overflow-hidden rounded-xl border">

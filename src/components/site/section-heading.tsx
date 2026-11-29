@@ -59,7 +59,7 @@ interface SectionHeadingProps {
   /** Shows "(11)" in mono next to the title. */
   count?: number;
   /** Shows "All posts →" style link on the right. */
-  link?: { label: string; to: "/blog" };
+  link?: { label: string; to: "/writing" };
 }
 
 /**

@@ -32,13 +32,13 @@ export interface NavItem {
 
 export const MAIN_NAV: NavItem[] = [
   { title: "projects", href: "/#projects" },
-  { title: "blog", href: "/blog" },
+  { title: "writing", href: "/writing" },
 ];
 
 export const MOBILE_NAV: NavItem[] = [
   { title: "Home", href: "/" },
   { title: "Projects", href: "/#projects" },
-  { title: "Blog", href: "/blog" },
+  { title: "Writing", href: "/writing" },
 ];
 
 export const X_HANDLE = SOCIAL.x.handle;
@@ -52,7 +52,7 @@ export const CAL_URL = "https://cal.com/[handle]";
 
 export const UTM_PARAMS = { utm_source: "usamanasar.dev" };
 
-/** Absolute URL for a site path ("/blog" → "https://usamanasar.dev/blog"). */
+/** Absolute URL for a site path ("/writing" → "https://usamanasar.dev/writing"). */
 export const absoluteUrl = (path = "/") => {
   if (ABSOLUTE_URL.test(path)) {
     return path;

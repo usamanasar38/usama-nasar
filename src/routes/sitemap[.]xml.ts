@@ -19,7 +19,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           },
           {
             lastmod: (latest ?? USER.dateCreated).slice(0, 10),
-            path: "/blog",
+            path: "/writing",
             priority: 0.8,
           },
           {
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           },
           ...posts.map((post) => ({
             lastmod: (post.updated ?? post.date).slice(0, 10),
-            path: `/blog/${post.slug}`,
+            path: `/writing/${post.slug}`,
             priority: 0.7,
           })),
         ]);

@@ -2,7 +2,6 @@ import { NotebookIcon, RssSimpleIcon } from "@phosphor-icons/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 
-import { PostCard } from "@/components/blog/post-card";
 import { Logo } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -13,19 +12,20 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { getBlogIndex } from "@/lib/posts";
+import { PostCard } from "@/components/writing/post-card";
+import { getWritingIndex } from "@/lib/posts";
 import { seo } from "@/lib/seo";
 import { useSounds } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
-const BLOG_SEARCH = z.object({
+const WRITING_SEARCH = z.object({
   tag: z.string().min(1).optional().catch(undefined),
 });
 
 const FILTER =
   "inline-flex h-8 items-center rounded-full border px-3.5 text-small transition-colors duration-150 hover:bg-muted aria-[current=page]:border-foreground aria-[current=page]:bg-foreground aria-[current=page]:text-background";
 
-const BlogIndex = () => {
+const WritingIndex = () => {
   const { posts, tags, tag } = Route.useLoaderData();
   const tagged = tag !== undefined && tag !== "";
   const { hoverProps } = useSounds();
@@ -33,7 +33,7 @@ const BlogIndex = () => {
   return (
     <div className="max-w-site mx-auto px-5 pt-14 md:px-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-h1">Blog</h1>
+        <h1 className="text-h1">Writing</h1>
         <p className="text-lead text-muted-foreground">
           Notes on frontend architecture, performance and the work behind it.{" "}
           <a
@@ -55,7 +55,7 @@ const BlogIndex = () => {
                 className={FILTER}
                 replace
                 search={{}}
-                to="/blog"
+                to="/writing"
                 {...hoverProps}
               >
                 all
@@ -68,7 +68,7 @@ const BlogIndex = () => {
                   className={FILTER}
                   replace
                   search={{ tag: name }}
-                  to="/blog"
+                  to="/writing"
                   {...hoverProps}
                 >
                   {name}
@@ -120,7 +120,7 @@ const BlogIndex = () => {
                 )}
                 replace
                 search={{}}
-                to="/blog"
+                to="/writing"
               >
                 Clear filter
               </Link>
@@ -132,16 +132,16 @@ const BlogIndex = () => {
   );
 };
 
-export const Route = createFileRoute("/blog/")({
-  validateSearch: BLOG_SEARCH,
+export const Route = createFileRoute("/writing/")({
+  validateSearch: WRITING_SEARCH,
   loaderDeps: ({ search }) => ({ tag: search.tag }),
-  loader: async ({ deps: { tag } }) => await getBlogIndex({ data: { tag } }),
+  loader: async ({ deps: { tag } }) => await getWritingIndex({ data: { tag } }),
   head: ({ loaderData }) => {
     const head = seo({
       description:
         "Writing by Usama Nasar on frontend architecture, performance, SSR and the work behind them.",
-      path: "/blog",
-      title: "Blog",
+      path: "/writing",
+      title: "Writing",
     });
 
     return loaderData
@@ -153,5 +153,5 @@ export const Route = createFileRoute("/blog/")({
         }
       : head;
   },
-  component: BlogIndex,
+  component: WritingIndex,
 });

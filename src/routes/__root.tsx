@@ -12,6 +12,7 @@ import { MotionProvider } from "@/components/motion-provider";
 import { SearchProvider } from "@/components/search/search-provider";
 import { BackToTop } from "@/components/site/back-to-top";
 import { Dock } from "@/components/site/dock";
+import { GoBack } from "@/components/site/go-back";
 import { NotFound } from "@/components/site/not-found";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -56,6 +57,7 @@ const RootLayout = () => (
         <main className="focus:outline-none" id="main" tabIndex={-1}>
           <Outlet />
         </main>
+        <GoBack />
         <SiteFooter />
         <Dock />
         <BackToTop />

@@ -4,7 +4,7 @@ import {
   Image,
   Paragraph,
   Table,
-} from "@/components/blog/mdx-components";
+} from "@/components/writing/mdx-components";
 
 /** Element overrides for post bodies rendered with MDXContent. */
 export const mdxComponents = {

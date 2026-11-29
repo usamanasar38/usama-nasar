@@ -8,6 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { useSounds } from "@/lib/sound";
 
+const NAV_SOON =
+  "inline-flex h-9 cursor-not-allowed items-center rounded-full px-3.5 text-small text-muted-foreground";
+
 const NAV_LINK =
   "inline-flex h-9 items-center rounded-full px-3.5 text-small text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground aria-[current=page]:text-foreground";
 
@@ -52,12 +55,18 @@ export const SiteHeader = () => {
             >
               projects
             </Link>
-            <Link className={NAV_LINK} to="/blog" {...hoverProps}>
-              blog
+            <Link className={NAV_LINK} to="/writing" {...hoverProps}>
+              writing
             </Link>
             <Link className={NAV_LINK} to="/uses" {...hoverProps}>
               uses
             </Link>
+            <span aria-disabled="true" className={NAV_SOON}>
+              experiments
+              <sup className="text-micro text-brand -top-1.5 ml-0.5 font-mono">
+                soon<span className="sr-only">, not available yet</span>
+              </sup>
+            </span>
           </nav>
           <button
             aria-haspopup="dialog"

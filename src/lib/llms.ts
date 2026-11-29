@@ -21,14 +21,14 @@ export const buildLlmsTxt = () => llmsTxt(posts());
 
 export const buildLlmsFullTxt = () => llmsFullTxt(posts());
 
-/** "/blog/<slug>.md": a small frontmatter header plus the post's markdown source. */
+/** "/writing/<slug>.md": a small frontmatter header plus the post's markdown source. */
 export const postMarkdown = (post: ReturnType<typeof publishedPosts>[number]) =>
   `---
 title: ${JSON.stringify(post.title)}
 description: ${JSON.stringify(post.description)}
 date: ${post.date.slice(0, 10)}${post.updated === undefined ? "" : `\nupdated: ${post.updated.slice(0, 10)}`}
 tags: [${post.tags.join(", ")}]
-url: ${absoluteUrl(`/blog/${post.slug}`)}
+url: ${absoluteUrl(`/writing/${post.slug}`)}
 author: Usama Nasar
 ---
 

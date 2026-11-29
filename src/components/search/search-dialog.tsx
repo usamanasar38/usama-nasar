@@ -39,7 +39,7 @@ import { useSounds } from "@/lib/sound";
 import { useTheme } from "@/lib/theme";
 
 const PAGE_ICONS = new Map([
-  ["Blog", NotebookIcon],
+  ["Writing", NotebookIcon],
   ["Projects", FolderSimpleIcon],
   ["Uses", DesktopIcon],
 ]);
@@ -175,7 +175,7 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
                   onSelect={run(() => {
                     navigate({
                       params: { slug: post.slug },
-                      to: "/blog/$slug",
+                      to: "/writing/$slug",
                     }).catch(ignore);
                   })}
                   value={`post ${post.title}`}

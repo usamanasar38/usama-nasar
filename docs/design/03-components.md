@@ -6,7 +6,7 @@ Build every component from these specs with the tokens in `02-foundations.md`. W
 
 - Sticky, `h-16`, `bg-background/80 backdrop-blur-md`, **no bottom border**, inner `max-w-site`.
 - Left: name lockup (`<Logo animate pending>` + "usama nasar" in mono). Hover turns the wave `text-brand`.
-- Right ≥ md: `projects · blog · uses` pill links, a pill search trigger ("Search" + `⌘K`), theme toggle.
+- Right ≥ md: `projects · writing · uses` pill links, then a disabled `experiments` item (muted text, `cursor-not-allowed`, no link, `aria-disabled`) with a superscript "soon" (`<sup>`, `text-micro font-mono text-brand`, not a badge) until the page exists, a pill search trigger ("Search" + `⌘K`), theme toggle.
 - Right < md: search icon + theme toggle. Navigation lives in the dock.
 - Theme toggle plays `on` (to light) / `off` (to dark).
 
@@ -43,7 +43,7 @@ The top of the home page, above the intro (after chanhdai.com's profile figure, 
 - **Badge size (shared):** availability badge, stack chips and tags are all `<Badge>`: `h-7 rounded-full px-3 gap-1.5 text-caption`, 14px icons. Only the variant (fill, border, font) differs.
 - **Stack chip:** `<li>` holding `<Badge variant="chip" render={<a href>}>` (hairline border) + `<TechIcon className="size-3.5" />`. Links to the tool's official site in a new tab (`EXTERNAL` + `NewTabNote`); hover `bg-muted` comes from the `chip` variant (`[a]:hover:bg-muted`). Group names above each row in `font-mono text-caption text-muted-foreground`.
 - **Tag:** `<Badge variant="tag">`: `bg-muted font-mono text-muted-foreground`, lowercase.
-- **Filter chip** (/blog): a `<Link>` to `/blog?tag=x` (crawlable, shareable), `h-8 rounded-full border px-3.5 text-small`; active = `bg-foreground text-background border-foreground` + `aria-current="page"`.
+- **Filter chip** (/writing): a `<Link>` to `/writing?tag=x` (crawlable, shareable), `h-8 rounded-full border px-3.5 text-small`; active = `bg-foreground text-background border-foreground` + `aria-current="page"`.
 
 ## Overview list [shadcn: item]
 
@@ -90,14 +90,14 @@ A list, not cards; same anatomy as the experience row.
 - No `name`, so several rows can be open; `isExpanded` opens one by default.
 - Rows `flex flex-col gap-1`. Home: featured first, max 4 + Show all.
 
-## Post card [custom on shadcn card styles] → `src/components/blog/post-card.tsx` {#post-card}
+## Post card [custom on shadcn card styles] → `src/components/writing/post-card.tsx` {#post-card}
 
-- The whole card is one link to `/blog/$slug`.
+- The whole card is one link to `/writing/$slug`.
 - Cover 1200:630 (the same image is the post's OG image), `rounded-xl border overflow-hidden bg-muted`, scales to 1.02 on hover (200ms, off under reduced motion). No cover = title in mono on `bg-muted`.
 - Below: title (`text-h3`, underline fades in on hover), then mono caption `Mmm d, yyyy · n min read` in a `<time dateTime>`.
-- Heading level: `h3` on home (under "Blog"), `h2` on /blog.
+- Heading level: `h3` on home (under "Writing"), `h2` on /writing.
 - Grid `grid gap-x-4 gap-y-8 md:grid-cols-2`. Home shows the latest 4 + "All posts →" in the heading.
-- Only the first card on /blog gets `priority` (eager + high fetch priority).
+- Only the first card on /writing gets `priority` (eager + high fetch priority).
 
 ## Credential row (education, recognition) [shadcn: item]
 
@@ -107,12 +107,20 @@ Separate sections ("Education", "Recognition"). Row: 40px `rounded-full bg-muted
 
 "Say hi." (`text-h2` size 48px on desktop, `text-h1` scale) + one muted line, with a pill sound toggle on the right. Then big links: index (`01`…), label `text-say`, hint (≥ md), `ArrowUpRightIcon` that nudges up-right. Hover and focus play the next note of the pentatonic run (`note(i)`); click plays `click`. No dividers between rows.
 
+## Back link `cd ..` [custom] → `src/components/site/go-back.tsx` {#go-back}
+
+- Every page except `/`, between `<main>` and the footer, in `max-w-site` with `pt-20`. `<nav aria-label="Back">` holding one link.
+- Looks like a terminal line: chevron (same stroke as `PromptMark`) · `cd ..` · underscore cursor · muted `# go back`, all `font-mono text-label text-muted-foreground`, `hover:text-foreground`, 44px tall.
+- Hover / focus: the chevron nudges 2px left (200ms) and the cursor blinks (`un-blink`, motion-safe only).
+- Accessible name "cd ..: go back to the previous page"; the `# go back` hint and the glyphs are `aria-hidden`.
+- `href` is the parent path (`/writing/post` → `/writing`, `/uses` → `/`), so it works before hydration and in a new tab. A plain click goes back in history when the visit came from inside the site (`useCanGoBack()`), else navigates to the parent. Sound `click`.
+
 ## Dock [custom + shadcn: tooltip, kbd] → `src/components/site/dock.tsx` {#dock}
 
 Pill toolbar `fixed bottom-6` centred, `rounded-full border bg-dock backdrop-blur-md p-1.5 shadow-lg`.
 
-- ≥ md: pill search field (232px, opens ⌘K) · copy email (`CheckIcon` + `success` sound + live announcement) · book a call · sound toggle (`aria-pressed`).
-- < md: Home · Projects · Blog · Search, 44px circles, active = `bg-muted` + `aria-current="page"`.
+- ≥ md: pill search field (232px, opens ⌘K) · copy email (`CheckIcon` + `success` sound + live announcement) · book a call · sound toggle (`aria-pressed`, `aria-keyshortcuts="M"`, tooltip "Sound on (M)"). Toggling by click or `M` animates the icon swap; the stored value loading on hydration does not.
+- < md: Home · Projects · Writing · Search, 44px circles, active = `bg-muted` + `aria-current="page"`.
 - Back to top is **not** in the dock.
 - **Tooltips** (≥ md) load on the first mouse-enter and share **one** `TooltipProvider` (`DockTooltipGroup`), so the first waits 400ms and the next open at once. Popups that open instantly carry Base UI's `data-instant` and skip the zoom (`data-instant:animate-none` in `tooltip.tsx`).
 - Every dock control has press feedback (see Press feedback below).

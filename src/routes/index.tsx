@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { BlogSection } from "@/components/home/blog";
 import { BrandFigure } from "@/components/home/brand-figure";
 import { Contact } from "@/components/home/contact-links";
 import { Education, Recognition } from "@/components/home/credentials";
@@ -9,6 +8,7 @@ import { Intro } from "@/components/home/intro";
 import { Overview } from "@/components/home/overview";
 import { Projects } from "@/components/home/projects";
 import { Stack } from "@/components/home/stack";
+import { WritingSection } from "@/components/home/writing";
 import { getHomeData } from "@/lib/portfolio.functions";
 import { getPosts } from "@/lib/posts";
 import { seo } from "@/lib/seo";
@@ -24,7 +24,7 @@ const Home = () => {
       <Stack groups={stack} />
       <ExperienceSection />
       <Projects />
-      <BlogSection posts={posts} />
+      <WritingSection posts={posts} />
       <Education />
       <Recognition />
       <Contact />

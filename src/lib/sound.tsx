@@ -5,9 +5,12 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   useSyncExternalStore,
 } from "react";
 import type { PointerEvent, ReactNode } from "react";
+
+import { isTypingTarget } from "@/lib/is-typing-target";
 
 /**
  * UI sounds (docs/design/02-foundations.md#sound, 07-registries.md#soundcn).
@@ -99,6 +102,7 @@ const loadAssets = async () => await import("@/lib/sound-assets");
 
 interface SoundContextValue {
   enabled: boolean;
+  toggled: boolean;
   toggle: () => void;
   play: (name: SoundName) => void;
   note: (index: number) => void;
@@ -114,6 +118,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
     getServerSnapshot
   );
 
+  const [toggled, setToggled] = useState(false);
   const assets = useRef<Assets | null>(null);
   const lastHover = useRef(0);
 
@@ -186,6 +191,7 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
 
   const toggle = useCallback(() => {
     const next = !readEnabled();
+    setToggled(true);
 
     if (next) {
       writeEnabled(true);
@@ -195,6 +201,27 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
       writeEnabled(false);
     }
   }, [playAsset]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const plainM =
+        event.key.toLowerCase() === "m" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !event.repeat;
+
+      if (plainM && !isTypingTarget(event.target)) {
+        toggle();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [toggle]);
 
   const value = useMemo<SoundContextValue>(
     () => ({
@@ -209,8 +236,9 @@ export const SoundProvider = ({ children }: { children: ReactNode }) => {
       note,
       play,
       toggle,
+      toggled,
     }),
-    [enabled, note, play, toggle]
+    [enabled, note, play, toggle, toggled]
   );
 
   return <SoundContext value={value}>{children}</SoundContext>;

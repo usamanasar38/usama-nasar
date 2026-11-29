@@ -4,7 +4,7 @@ import { postMarkdown } from "@/lib/llms";
 import { markdownResponse } from "@/lib/markdown-response";
 import { publishedPosts } from "@/lib/posts.server";
 
-export const Route = createFileRoute("/blog/{$slug}.md")({
+export const Route = createFileRoute("/writing/{$slug}.md")({
   server: {
     handlers: {
       GET: ({ params }) => {

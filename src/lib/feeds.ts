@@ -61,21 +61,21 @@ export interface RssItem {
   tags?: string[];
 }
 
-/** RSS 2.0 feed of the blog, with full post HTML when available. */
+/** RSS 2.0 feed of the writing posts, with full post HTML when available. */
 export const rssXml = (items: RssItem[]) => {
   const feedUrl = absoluteUrl("/rss.xml");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>${escapeXml(`${SITE_INFO.name} — Blog`)}</title>
-  <link>${absoluteUrl("/blog")}</link>
+  <title>${escapeXml(`${SITE_INFO.name} — Writing`)}</title>
+  <link>${absoluteUrl("/writing")}</link>
   <description>${escapeXml(USER.bio)}</description>
   <language>en</language>
   <atom:link href="${feedUrl}" rel="self" type="application/rss+xml"/>
 ${items
   .map((i) => {
-    const url = absoluteUrl(`/blog/${i.slug}`);
+    const url = absoluteUrl(`/writing/${i.slug}`);
 
     return `  <item>
     <title>${escapeXml(i.title)}</title>

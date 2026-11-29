@@ -20,8 +20,8 @@ export const getPosts = createServerFn({ method: "GET" }).handler(() =>
   publishedPosts().map(summarise)
 );
 
-/** Posts for /blog, optionally filtered by tag, with the Blog JSON-LD. */
-export const getBlogIndex = createServerFn({ method: "GET" })
+/** Posts for /writing, optionally filtered by tag, with the Blog JSON-LD. */
+export const getWritingIndex = createServerFn({ method: "GET" })
   .validator((input: { tag?: string }) => input)
   .handler(({ data }) => {
     const tags = allTags();
@@ -69,8 +69,8 @@ export const getPost = createServerFn({ method: "GET" })
       jsonLd: [
         blogPostingJsonLd({ ...summarise(post), image }),
         breadcrumbListJsonLd([
-          { href: "/blog", name: "Blog" },
-          { href: `/blog/${post.slug}`, name: post.title },
+          { href: "/writing", name: "Writing" },
+          { href: `/writing/${post.slug}`, name: post.title },
         ]),
       ].map((item) => jsonLdScript(item).children),
       next:

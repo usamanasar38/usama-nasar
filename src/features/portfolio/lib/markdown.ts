@@ -14,7 +14,7 @@ import {
 } from "@/features/portfolio/lib/format";
 
 /**
- * A blog post as the llms.txt routes need it. The markdown versions of each portfolio
+ * A post as the llms.txt routes need it. The markdown versions of each portfolio
  * section below are served by /about.md, /experience.md, /projects.md, /education.md,
  * /recognition.md, /llms.txt and /llms-full.txt, for LLMs and AI search.
  */
@@ -226,12 +226,12 @@ ${atAGlance()}
 - [Education](${absoluteUrl("/education.md")}): Degree.
 - [Recognition](${absoluteUrl("/recognition.md")}): Certifications, courses and open-source contributions.
 - [Uses](${absoluteUrl("/uses.md")}): Apps, tools and hardware I use day to day.
-- [Blog](${absoluteUrl("/blog")}): Writing, newest first.
+- [Writing](${absoluteUrl("/writing")}): Posts, newest first.
 - [Everything as one file](${absoluteUrl("/llms-full.txt")})
 
-## Blog
+## Writing
 
-${posts.length > 0 ? posts.map((p) => `- [${p.title}](${absoluteUrl(`/blog/${p.slug}.md`)}): ${p.description}`).join("\n") : "- No posts yet."}
+${posts.length > 0 ? posts.map((p) => `- [${p.title}](${absoluteUrl(`/writing/${p.slug}.md`)}): ${p.description}`).join("\n") : "- No posts yet."}
 
 ## Optional
 
@@ -248,9 +248,9 @@ export const llmsFullTxt = (posts: LlmsPost[]) =>
     educationMarkdown(),
     recognitionMarkdown(),
     usesMarkdown(),
-    "# Blog\n",
+    "# Writing\n",
     ...posts.map(
       (p) =>
-        `## ${p.title}\n\n${p.date} · ${absoluteUrl(`/blog/${p.slug}`)}\n\n${(p.raw ?? p.description).trim()}\n`
+        `## ${p.title}\n\n${p.date} · ${absoluteUrl(`/writing/${p.slug}`)}\n\n${(p.raw ?? p.description).trim()}\n`
     ),
   ].join("\n");

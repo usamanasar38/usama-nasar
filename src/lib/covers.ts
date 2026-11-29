@@ -9,7 +9,7 @@ const assets = import.meta.glob<string>(
 
 /**
  * Resolves a post's `cover` frontmatter to a URL. Relative covers (`./<slug>/cover.avif`,
- * next to the post) become hashed Vite assets; absolute paths (`/blog/x.avif`) are served
+ * next to the post) become hashed Vite assets; absolute paths (`/writing/x.avif`) are served
  * from public/ as they are.
  */
 export const coverUrl = (cover: string | undefined) => {

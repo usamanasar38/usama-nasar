@@ -90,7 +90,7 @@
   --text-code--line-height: 1.7;
 
   /* Layout widths */
-  --container-site: 48rem; /* 768px: header, home, blog index, footer */
+  --container-site: 48rem; /* 768px: header, home, writing index, footer */
   --container-post: 65rem; /* 1040px: article + table of contents */
   --container-reading: 42.5rem; /* 680px: article column */
 

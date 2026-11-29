@@ -10,7 +10,7 @@ What's known and already filled in: name, role, ~7 years experience, current wor
 
 ## Blog posts: `content/posts/*.md` and `*.mdx`
 
-Write plain **`.md`** for most posts; use **`.mdx`** only when a post needs a React component (an interactive demo, a custom diagram). Both go through the same pipeline and render in `.article`. One file per post; the file name is the slug: `content/posts/cutting-lcp.md` → `/blog/cutting-lcp`. Images for a post live next to it: `content/posts/cutting-lcp/cover.avif`.
+Write plain **`.md`** for most posts; use **`.mdx`** only when a post needs a React component (an interactive demo, a custom diagram). Both go through the same pipeline and render in `.article`. One file per post; the file name is the slug: `content/posts/cutting-lcp.md` → `/writing/cutting-lcp`. Images for a post live next to it: `content/posts/cutting-lcp/cover.avif`.
 
 ```yaml
 ---
@@ -27,7 +27,7 @@ draft: false
 
 Tags in use: `angular`, `react`, `vue`, `nestjs`, `graphql`, `performance`, `design-systems`, `seo`, `accessibility`, `career`. Add new ones sparingly.
 
-Derived at build: `slug`, `readingTime` (words / 230, rounded up), `headings` (h2/h3 for the table of contents), `ogImage` (cover, or a generated `/og/<slug>.png`), `raw` (markdown body for `/blog/<slug>.md`, `llms-full.txt` and RSS). Drafts are excluded from lists, RSS, sitemap, llms files and search in production.
+Derived at build: `slug`, `readingTime` (words / 230, rounded up), `headings` (h2/h3 for the table of contents), `ogImage` (cover, or a generated `/og/<slug>.png`), `raw` (markdown body for `/writing/<slug>.md`, `llms-full.txt` and RSS). Drafts are excluded from lists, RSS, sitemap, llms files and search in production.
 
 ### Pipeline (content-collections)
 

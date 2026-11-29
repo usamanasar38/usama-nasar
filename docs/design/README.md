@@ -2,14 +2,14 @@
 
 Monochrome, typographic, technical. Black and white with one blue accent, small radius, mono metadata, and motion that lives in the logo instead of in loaders.
 
-**Design canvas (for humans):** https://claude.ai/artifact/KwEe7wCmtR5YTXSs4ULfb9. Pages: _Portfolio_ (home light/dark/mobile, ⌘K search, blog index, blog post), _Design system_ (foundations, radius study, blog/code, motion), _Logo_. The docs below are the source of truth; the canvas illustrates them.
+**Design canvas (for humans):** https://claude.ai/artifact/KwEe7wCmtR5YTXSs4ULfb9. Pages: _Portfolio_ (home light/dark/mobile, ⌘K search, writing index, post), _Design system_ (foundations, radius study, blog/code, motion), _Logo_. The docs below are the source of truth; the canvas illustrates them.
 
 | File | What it covers |
 | --- | --- |
 | [01-brand.md](01-brand.md) | Logo, favicon, name lockup, voice |
 | [02-foundations.md](02-foundations.md) | Colour tokens, type scale, fonts, spacing, layout grid, radius, elevation, icons, motion |
 | [03-components.md](03-components.md) | Every component with anatomy, classes, states and a11y notes |
-| [04-pages.md](04-pages.md) | Site map and section-by-section page specs (home, projects, blog, post, uses, 404) |
+| [04-pages.md](04-pages.md) | Site map and section-by-section page specs (home, projects, writing, post, uses, 404) |
 | [05-content.md](05-content.md) | Content model: `site.ts`, MDX frontmatter, images, placeholders |
 | [06-quality.md](06-quality.md) | Performance budgets, Core Web Vitals, SEO, LLM readability, accessibility |
 | [07-registries.md](07-registries.md) | Which components come from shadcn, Kibo UI, soundcn, or are custom; install commands |

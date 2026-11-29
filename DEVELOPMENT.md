@@ -38,7 +38,7 @@ src/
     brand/                  Logo marks (fixed; don't redraw)
     site/                   Header, footer, dock, theme toggle, shared pieces
     home/                   Home page sections
-    blog/                   Post card, MDX components, table of contents
+    writing/                Post card, MDX components, table of contents
     search/                 ⌘K command palette
   config/                   Site config and JSON-LD
   content/site.ts           Home-page copy, contact links, placeholders
@@ -71,13 +71,13 @@ draft: true # visible in dev only
 ---
 ```
 
-GitHub-flavoured markdown works (tables, task lists). Code fences are highlighted at build time. Posts show up in the blog, search, sitemap, RSS and `llms.txt` automatically.
+GitHub-flavoured markdown works (tables, task lists). Code fences are highlighted at build time. Posts show up on /writing, in search, sitemap, RSS and `llms.txt` automatically.
 
 ## Endpoints
 
 | Path | Content |
 | --- | --- |
-| `/blog/<slug>.md` | A post as raw markdown |
+| `/writing/<slug>.md` | A post as raw markdown |
 | `/about.md`, `/experience.md`, `/projects.md`, `/education.md`, `/recognition.md`, `/uses.md` | Each section as markdown |
 | `/llms.txt`, `/llms-full.txt` | Site index and full text for LLMs |
 | `/rss.xml`, `/sitemap.xml`, `/robots.txt` | Feeds and crawler files |

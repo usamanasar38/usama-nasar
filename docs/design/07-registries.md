@@ -32,12 +32,12 @@ pnpm dlx shadcn@latest add button badge avatar kbd tooltip card item empty bread
 | `tooltip` | Labels on dock icon buttons (desktop only) | Delay 400ms; never the only label (keep `aria-label`) |
 | `card` | Project cards | `rounded-xl`, no shadow, hover `border-muted-foreground` |
 | `item` | Overview facts, education, recognition rows | Icon disc as `ItemMedia`, `rounded-full bg-muted` |
-| `empty` | Empty blog filter, 404, empty search | Wave mark as the media |
-| `breadcrumb` | Post page ("Blog / title"), mirrors BreadcrumbList JSON-LD |  |
+| `empty` | Empty writing filter, 404, empty search | Wave mark as the media |
+| `breadcrumb` | Post page ("writing / title"), mirrors BreadcrumbList JSON-LD |  |
 | `dialog` + `command` | ⌘K command palette | Lazy-loaded; `rounded-2xl` dialog |
-| `code-block` | Shell for MDX code blocks (header, file name, copy button) | **Don't** use its `useHighlightedCode` hook on the blog: highlighting is done at build time by rehype-pretty-code. Pass the pre-rendered HTML in |
+| `code-block` | Shell for MDX code blocks (header, file name, copy button) | **Don't** use its `useHighlightedCode` hook on posts: highlighting is done at build time by rehype-pretty-code. Pass the pre-rendered HTML in |
 
-Optional, later: `pagination` (blog past 24 posts), `hover-card` (if link previews are added).
+Optional, later: `pagination` (writing past 24 posts), `hover-card` (if link previews are added).
 
 ### Kibo UI: `@kibo-ui`
 
