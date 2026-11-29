@@ -20,6 +20,8 @@ import { Route as RecognitionDotmdRouteImport } from './routes/recognition[.]md'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as UsesRouteImport } from './routes/uses'
+import { Route as UsesDotmdRouteImport } from './routes/uses[.]md'
 import { Route as VcardRouteImport } from './routes/vcard'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
@@ -80,6 +82,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsesRoute = UsesRouteImport.update({
+  id: '/uses',
+  path: '/uses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsesDotmdRoute = UsesDotmdRouteImport.update({
+  id: '/uses.md',
+  path: '/uses.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VcardRoute = VcardRouteImport.update({
   id: '/vcard',
   path: '/vcard',
@@ -114,6 +126,8 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/uses': typeof UsesRoute
+  '/uses.md': typeof UsesDotmdRoute
   '/vcard': typeof VcardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/{$slug}.md': typeof BlogChar123slugChar125DotmdRoute
@@ -131,6 +145,8 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/uses': typeof UsesRoute
+  '/uses.md': typeof UsesDotmdRoute
   '/vcard': typeof VcardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/{$slug}.md': typeof BlogChar123slugChar125DotmdRoute
@@ -149,6 +165,8 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/uses': typeof UsesRoute
+  '/uses.md': typeof UsesDotmdRoute
   '/vcard': typeof VcardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/{$slug}.md': typeof BlogChar123slugChar125DotmdRoute
@@ -168,6 +186,8 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/uses'
+    | '/uses.md'
     | '/vcard'
     | '/blog/$slug'
     | '/blog/{$slug}.md'
@@ -185,6 +205,8 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/uses'
+    | '/uses.md'
     | '/vcard'
     | '/blog/$slug'
     | '/blog/{$slug}.md'
@@ -202,6 +224,8 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/uses'
+    | '/uses.md'
     | '/vcard'
     | '/blog/$slug'
     | '/blog/{$slug}.md'
@@ -220,6 +244,8 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  UsesRoute: typeof UsesRoute
+  UsesDotmdRoute: typeof UsesDotmdRoute
   VcardRoute: typeof VcardRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogChar123slugChar125DotmdRoute: typeof BlogChar123slugChar125DotmdRoute
@@ -305,6 +331,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uses': {
+      id: '/uses'
+      path: '/uses'
+      fullPath: '/uses'
+      preLoaderRoute: typeof UsesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uses.md': {
+      id: '/uses.md'
+      path: '/uses.md'
+      fullPath: '/uses.md'
+      preLoaderRoute: typeof UsesDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vcard': {
       id: '/vcard'
       path: '/vcard'
@@ -348,6 +388,8 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  UsesRoute: UsesRoute,
+  UsesDotmdRoute: UsesDotmdRoute,
   VcardRoute: VcardRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogChar123slugChar125DotmdRoute: BlogChar123slugChar125DotmdRoute,

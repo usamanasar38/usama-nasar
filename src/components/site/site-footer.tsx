@@ -15,6 +15,16 @@ const CurrentYear = () => {
   return year;
 };
 
+const BUILT_WITH = [
+  { href: "https://tanstack.com/start", label: "tanstack start" },
+  { href: "https://react.dev", label: "react" },
+  { href: "https://tailwindcss.com", label: "tailwind css" },
+  { href: "https://ui.shadcn.com", label: "shadcn/ui" },
+  { href: "https://base-ui.com", label: "base ui" },
+  { href: "https://motion.dev", label: "motion" },
+  { href: "https://vercel.com", label: "vercel" },
+];
+
 const LINK =
   "rounded-sm underline-offset-4 transition-colors hover:text-foreground hover:underline";
 
@@ -73,6 +83,19 @@ export const SiteFooter = () => {
           </ul>
         </nav>
       </div>
+      <p className="text-caption text-muted-foreground mt-4 font-mono">
+        <span>built with </span>
+        {BUILT_WITH.map((tool, index) => (
+          <span key={tool.label}>
+            {index === 0 ? null : <span aria-hidden> · </span>}
+            {index === BUILT_WITH.length - 1 ? "hosted on " : null}
+            <a className={LINK} href={tool.href} {...EXTERNAL} {...hoverProps}>
+              {tool.label}
+              <NewTabNote />
+            </a>
+          </span>
+        ))}
+      </p>
     </footer>
   );
 };

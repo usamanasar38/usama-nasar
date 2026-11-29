@@ -7,7 +7,11 @@ import { PROJECTS } from "@/features/portfolio/data/projects";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
 import { TECH_STACK } from "@/features/portfolio/data/tech-stack";
 import { USER } from "@/features/portfolio/data/user";
-import { formatPeriod } from "@/features/portfolio/lib/format";
+import { USES, USES_UPDATED } from "@/features/portfolio/data/uses";
+import {
+  formatPeriod,
+  formatPeriodDate,
+} from "@/features/portfolio/lib/format";
 
 /**
  * A blog post as the llms.txt routes need it. The markdown versions of each portfolio
@@ -191,6 +195,22 @@ ${CERTIFICATIONS.map(
 ${OPEN_SOURCE.map((o) => `- ${o.project}${when(o.highlight, (v) => ` (${v})`)}: ${o.repo}`).join("\n")}
 `;
 
+/** /uses.md: day-to-day apps, tools and hardware. */
+export const usesMarkdown = () => `# Uses
+
+The hardware, apps, tools and services I use day to day. A living document, last updated ${formatPeriodDate(USES_UPDATED)}.
+
+${USES.map(
+  (group) =>
+    `## ${group.title}\n\n${group.items
+      .map(
+        (item) =>
+          `- ${item.href === undefined ? item.title : `[${item.title}](${item.href})`}${when(item.status, (v) => ` · ${v}`)}: ${item.description}`
+      )
+      .join("\n")}`
+).join("\n\n")}
+`;
+
 /** llmstxt.org shape: H1, blockquote summary, then link lists. */
 export const llmsTxt = (posts: LlmsPost[]) => `# ${SITE_INFO.name}
 
@@ -205,6 +225,7 @@ ${atAGlance()}
 - [Projects](${absoluteUrl("/projects.md")}): Selected projects and open-source work.
 - [Education](${absoluteUrl("/education.md")}): Degree.
 - [Recognition](${absoluteUrl("/recognition.md")}): Certifications, courses and open-source contributions.
+- [Uses](${absoluteUrl("/uses.md")}): Apps, tools and hardware I use day to day.
 - [Blog](${absoluteUrl("/blog")}): Writing, newest first.
 - [Everything as one file](${absoluteUrl("/llms-full.txt")})
 
@@ -226,6 +247,7 @@ export const llmsFullTxt = (posts: LlmsPost[]) =>
     projectsMarkdown(),
     educationMarkdown(),
     recognitionMarkdown(),
+    usesMarkdown(),
     "# Blog\n",
     ...posts.map(
       (p) =>

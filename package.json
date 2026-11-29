@@ -31,7 +31,7 @@
     "fix": "ultracite fix",
     "typecheck": "tsc --noEmit",
     "og": "node scripts/generate-og.ts",
-    "banner": "node scripts/generate-linkedin-banner.ts",
+    "banner": "node scripts/generate-banners.ts",
     "assets": "pnpm og && pnpm banner"
   },
   "dependencies": {

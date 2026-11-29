@@ -8,6 +8,8 @@
 | `/blog` | All posts as cards, tag filter (`?tag=`), newest first |
 | `/blog/$slug` | Post page, rendered from `content/posts/<slug>.md` or `.mdx` |
 | `/blog/$slug.md` | The same post as raw markdown (`text/markdown`), for LLMs and readers |
+| `/uses` | Apps, tools and hardware Usama uses day to day, grouped (data in `src/features/portfolio/data/uses.ts`) |
+| `/uses.md` | The same list as markdown |
 | `/projects` | Optional later: all projects. Until then the home "Show all" covers it |
 | `/llms.txt`, `/llms-full.txt` | Machine-readable site summary (see 06-quality.md) |
 | `/rss.xml`, `/sitemap.xml`, `/robots.txt` | Generated at build |
@@ -49,6 +51,15 @@ If a list is empty after hiding drafts, the section is not rendered.
 - End: prev/next cards (2-col, `rounded-xl border p-4`), and a line "View as markdown" linking to `/blog/$slug.md`.
 - Right column ≥ lg: sticky table of contents.
 - `<link rel="alternate" type="text/markdown" href="/blog/$slug.md">` in the head.
+
+## Uses `/uses`
+
+- `max-w-site`, `pt-14`. `text-h1` "Uses" + a muted `text-lead` intro ("a living document") + a mono caption: "last updated {month year}" (`USES_UPDATED`, bump it on every edit) · a link to uses.tech.
+- Jump links: one hairline pill per group (`h-8`, like the blog tag filter), linking to the group's anchor.
+- Optional desk photo (`USES_PHOTO`, 1600×900, `rounded-xl border`): rendered only once `public/images/uses/desk.webp` exists.
+- One section per group (`SectionHeading`, anchor = group key): computers & phone, desk setup, editor & terminal, AI, browsers, browser extensions, dev tools, apps, communication, services.
+- Each group is a plain bulleted list (`list-disc`, muted markers, `max-w-reading`), no icons, in the style of antfu.me/use and zenorocha.com/uses. Each entry is one `text-body` muted line: the name in `text-foreground font-semibold` (underlined `decoration-foreground/30` when it links to the official site, new tab; hardware usually has no link), an optional `status` chip (`main`, `backup`, `trying`), " — " and one or two first-person sentences (`description`): what it is and how Usama uses it.
+- Data comes through the `getUsesData` server function. Breadcrumb JSON-LD; `/uses.md` is listed in `llms.txt` and included in `llms-full.txt`.
 
 ## Responsive behaviour
 

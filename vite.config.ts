@@ -116,6 +116,7 @@ const config = defineConfig({
         "/projects.md",
         "/education.md",
         "/recognition.md",
+        "/uses.md",
       ].map((path) => ({ path })),
     }),
     viteReact(),

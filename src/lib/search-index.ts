@@ -11,7 +11,7 @@ import { formatPeriod } from "@/features/portfolio/lib/format";
 
 export interface SearchPage {
   title: string;
-  to: "/" | "/blog";
+  to: "/" | "/blog" | "/uses";
   hash?: string;
   keywords: string[];
 }
@@ -38,6 +38,11 @@ export const SEARCH_PAGES: SearchPage[] = [
     to: "/",
   },
   { keywords: ["posts", "writing", "articles"], title: "Blog", to: "/blog" },
+  {
+    keywords: ["tools", "setup", "gear", "apps", "hardware"],
+    title: "Uses",
+    to: "/uses",
+  },
   {
     hash: "contact",
     keywords: ["email", "hire", "say hi"],

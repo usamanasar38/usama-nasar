@@ -18,19 +18,46 @@ import type { SimpleIcon } from "simple-icons";
 import { USER } from "../src/features/portfolio/data/user.ts";
 
 const ROOT = new URL("../", import.meta.url);
-const WIDTH = 1584;
-const HEIGHT = 396;
-const CONTENT_LEFT = 600;
-const CONTENT_WIDTH = 900;
 const TILE_SIZE = 44;
 const ICON_SIZE = 20;
-const WAVE_SCALE = 6.2;
-const WAVE_X = 70;
-const WAVE_Y = -12;
 const GRID = 24;
 const SCHEME = /^https?:\/\//u;
 const WAVE_PATH = "M10 16V37A11 11 0 0 0 32 37V27A11 11 0 0 1 54 27V48";
-const OUT_DIR = process.argv[2] ?? "dist/linkedin";
+const OUT_DIR = process.argv[2] ?? "dist/banners";
+
+interface Layout {
+  name: "linkedin" | "x";
+  width: number;
+  height: number;
+  contentLeft: number;
+  contentWidth: number;
+  waveScale: number;
+  waveX: number;
+  waveY: number;
+}
+
+const LAYOUTS: Layout[] = [
+  {
+    contentLeft: 600,
+    contentWidth: 900,
+    height: 396,
+    name: "linkedin",
+    waveScale: 6.2,
+    waveX: 70,
+    waveY: -12,
+    width: 1584,
+  },
+  {
+    contentLeft: 560,
+    contentWidth: 880,
+    height: 500,
+    name: "x",
+    waveScale: 7.2,
+    waveX: 60,
+    waveY: -20,
+    width: 1500,
+  },
+];
 
 const SKILLS: SimpleIcon[] = [
   siReact,
@@ -107,8 +134,8 @@ const readFont = async (file: string) =>
 const svgUri = (svg: string) =>
   `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
-const backdrop = (theme: Theme) =>
-  svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
+const backdrop = (theme: Theme, layout: Layout) =>
+  svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${layout.width}" height="${layout.height}" viewBox="0 0 ${layout.width} ${layout.height}">
   <defs>
     <pattern id="dots" width="${GRID}" height="${GRID}" patternUnits="userSpaceOnUse">
       <circle cx="1.5" cy="1.5" r="1.5" fill="${theme.grid}"/>
@@ -119,10 +146,10 @@ const backdrop = (theme: Theme) =>
       <stop offset="1" stop-color="${theme.background}" stop-opacity="1"/>
     </linearGradient>
   </defs>
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="${theme.background}"/>
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#dots)"/>
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#fade)"/>
-  <g transform="translate(${WAVE_X} ${WAVE_Y}) scale(${WAVE_SCALE})">
+  <rect width="${layout.width}" height="${layout.height}" fill="${theme.background}"/>
+  <rect width="${layout.width}" height="${layout.height}" fill="url(#dots)"/>
+  <rect width="${layout.width}" height="${layout.height}" fill="url(#fade)"/>
+  <g transform="translate(${layout.waveX} ${layout.waveY}) scale(${layout.waveScale})">
     <path d="${WAVE_PATH}" fill="none" stroke="${theme.border}" stroke-width="6" stroke-linecap="butt"/>
     <path d="${WAVE_PATH}" fill="none" stroke="${theme.brand}" stroke-width="0.35" stroke-dasharray="2 1.4" opacity="0.9"/>
   </g>
@@ -165,23 +192,23 @@ const chip = (theme: Theme, icon: SimpleIcon) =>
     icon.slug
   );
 
-const banner = (theme: Theme, tileSrc: string) =>
+const banner = (theme: Theme, layout: Layout, tileSrc: string) =>
   div(
     {
-      backgroundImage: `url(${backdrop(theme)})`,
-      backgroundSize: `${WIDTH}px ${HEIGHT}px`,
+      backgroundImage: `url(${backdrop(theme, layout)})`,
+      backgroundSize: `${layout.width}px ${layout.height}px`,
       boxSizing: "border-box",
       display: "flex",
-      height: HEIGHT,
-      width: WIDTH,
+      height: layout.height,
+      width: layout.width,
     },
     div(
       {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        marginLeft: CONTENT_LEFT,
-        width: CONTENT_WIDTH,
+        marginLeft: layout.contentLeft,
+        width: layout.contentWidth,
       },
       [
         div(
@@ -266,20 +293,20 @@ const FONTS = [
   { data: mono400, name: "Commit Mono", style: "normal", weight: 400 },
 ] as const;
 
-const render = async (theme: Theme) => {
+const render = async (theme: Theme, layout: Layout) => {
   const tile = await readFile(fromRoot(theme.tile));
 
-  const svg = await satori(banner(theme, svgUri(tile.toString())), {
+  const svg = await satori(banner(theme, layout, svgUri(tile.toString())), {
     fonts: [...FONTS],
-    height: HEIGHT,
-    width: WIDTH,
+    height: layout.height,
+    width: layout.width,
   });
 
-  const png = new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } })
+  const png = new Resvg(svg, { fitTo: { mode: "width", value: layout.width } })
     .render()
     .asPng();
 
-  const out = `${OUT_DIR}/linkedin-banner-${theme.name}.png`;
+  const out = `${OUT_DIR}/${layout.name}-banner-${theme.name}.png`;
 
   await writeFile(out, png);
 
@@ -288,6 +315,10 @@ const render = async (theme: Theme) => {
 
 await mkdir(OUT_DIR, { recursive: true });
 
-const written = await Promise.all(THEMES.map(render));
+const written = await Promise.all(
+  LAYOUTS.flatMap((layout) =>
+    THEMES.map(async (theme) => await render(theme, layout))
+  )
+);
 
 process.stdout.write(`${written.join("\n")}\n`);

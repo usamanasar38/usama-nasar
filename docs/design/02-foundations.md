@@ -98,6 +98,7 @@ Flat by default: borders, not shadows. Only floating layers get a shadow: dock a
 | External link | `ArrowUpRightIcon` |
 | Expand | `CaretDownIcon` |
 | Nav: home / projects / blog | `HouseIcon` / `FolderSimpleIcon` / `NotebookIcon` |
+| Search: uses page | `DesktopIcon` |
 | Social | `GithubLogoIcon`, `LinkedinLogoIcon`, `XLogoIcon`, `FileTextIcon` (résumé) |
 | Overview facts | `CodeIcon` (role), `HourglassSimpleIcon` (experience), `MapPinIcon` (based in), `ClockIcon` (local time), `EnvelopeSimpleIcon` (email), `PhoneIcon` (phone) |
 | Education / recognition | `GraduationCapIcon` / `TrophyIcon` |

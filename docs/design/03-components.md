@@ -6,7 +6,7 @@ Build every component from these specs with the tokens in `02-foundations.md`. W
 
 - Sticky, `h-16`, `bg-background/80 backdrop-blur-md`, **no bottom border**, inner `max-w-site`.
 - Left: name lockup (`<Logo animate pending>` + "usama nasar" in mono). Hover turns the wave `text-brand`.
-- Right ≥ md: `projects · blog` pill links, a pill search trigger ("Search" + `⌘K`), theme toggle.
+- Right ≥ md: `projects · blog · uses` pill links, a pill search trigger ("Search" + `⌘K`), theme toggle.
 - Right < md: search icon + theme toggle. Navigation lives in the dock.
 - Theme toggle plays `on` (to light) / `off` (to dark).
 
@@ -144,6 +144,8 @@ Floating circle, **bottom right** (`fixed right-4 bottom-4`, `md:right-6 md:bott
 ## Footer [custom] → `src/components/site/site-footer.tsx`
 
 No top border. `<PromptMark>` + "designed & built by usama nasar" · `rss · llms.txt · sitemap · source · © year`.
+
+Below it, one mono `text-caption` muted line: "built with tanstack start · react · tailwind css · shadcn/ui · base ui · motion · hosted on vercel", each a link to the official site in a new tab (`BUILT_WITH` in the footer). Keep it in sync with the stack in AGENTS.md.
 
 ## Buttons [shadcn: button]
 

@@ -55,6 +55,9 @@ export const SiteHeader = () => {
             <Link className={NAV_LINK} to="/blog" {...hoverProps}>
               blog
             </Link>
+            <Link className={NAV_LINK} to="/uses" {...hoverProps}>
+              uses
+            </Link>
           </nav>
           <button
             aria-haspopup="dialog"

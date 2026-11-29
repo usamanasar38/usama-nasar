@@ -19,7 +19,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm typecheck`          | `tsc --noEmit`                                   |
 | `pnpm check` / `pnpm fix` | Lint and format with Ultracite                   |
 | `pnpm og`                 | Regenerate the light/dark OG images              |
-| `pnpm banner`             | Render LinkedIn banners to `dist/linkedin/`      |
+| `pnpm banner`             | Render LinkedIn and X banners to `dist/banners/` |
 | `pnpm assets`             | Run both of the above                            |
 
 Environment variables are optional; copy `.env.example` to `.env` to set them. `VITE_APP_URL` overrides the site URL used for canonicals, feeds and OG tags (defaults to the website in `user.ts`).
@@ -78,7 +78,7 @@ GitHub-flavoured markdown works (tables, task lists). Code fences are highlighte
 | Path | Content |
 | --- | --- |
 | `/blog/<slug>.md` | A post as raw markdown |
-| `/about.md`, `/experience.md`, `/projects.md`, `/education.md`, `/recognition.md` | Each section as markdown |
+| `/about.md`, `/experience.md`, `/projects.md`, `/education.md`, `/recognition.md`, `/uses.md` | Each section as markdown |
 | `/llms.txt`, `/llms-full.txt` | Site index and full text for LLMs |
 | `/rss.xml`, `/sitemap.xml`, `/robots.txt` | Feeds and crawler files |
 | `/vcard` | Contact card download |

@@ -1,6 +1,7 @@
 import {
   ArrowUpRightIcon,
   CalendarDotsIcon,
+  DesktopIcon,
   EnvelopeSimpleIcon,
   FolderSimpleIcon,
   HouseIcon,
@@ -40,6 +41,7 @@ import { useTheme } from "@/lib/theme";
 const PAGE_ICONS = new Map([
   ["Blog", NotebookIcon],
   ["Projects", FolderSimpleIcon],
+  ["Uses", DesktopIcon],
 ]);
 
 const openExternal = (href: string) => {
